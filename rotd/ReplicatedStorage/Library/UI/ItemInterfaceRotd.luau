@@ -358,17 +358,27 @@ function modItemInterface:DefaultUpdateItemButton(storageItem: StorageItem?)
 			if modData.Storages[siid] and self.HideAttachmentIcons ~= true and modItemModsLibrary then
 				for id, item in pairs(modData.Storages[siid].Container) do
 					local modLib = modItemModsLibrary.Get(item.ItemId);
-					if modLib and modLib.ActivationDuration then
+					
+					if modLib and modLib.Element then
 						local iconLabel = itemButton:FindFirstChild("ActivatableIcon") or templateAttachmentIcon:Clone();
 						iconLabel.Name = "ActivatableIcon";
 						iconLabel.Parent = itemButton;
 
-						local itemLib = modItemsLibrary:Find(item.ItemId);
-						iconLabel.Image = itemLib.Icon;
+						local elementModItemLib = modItemsLibrary:Find(item.ItemId);
+						iconLabel.Image = elementModItemLib.Icon;
 						iconLabel.AnchorPoint = Vector2.new(0.5, 0.5);
 
+						local idleSize, idlePos = UDim2.new(0, 20, 0, 20), UDim2.new(0, 10, 0, 12);
+						if modLib.Element then
+							iconLabel.Size = idleSize;
+							iconLabel.Position = idlePos;
+
+							if modLib.Color then
+								iconLabel.ImageColor3 = modLib.Color;
+							end
+						end
+
 						if modLib.ActivationDuration then
-							local idleSize, idlePos = UDim2.new(0, 20, 0, 20), UDim2.new(0, 10, 0, 12);
 							local activeSize, activePos = UDim2.new(0, 30, 0, 30), UDim2.new(0, 30, 0, 30);
 
 							local fullColor = Color3.fromRGB(255, 255, 255);

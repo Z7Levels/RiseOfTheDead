@@ -165,7 +165,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 				
 				local quantity = itemInfo.Quantity or 1;
 				local priceEach = math.round(itemInfo.Gold/quantity *10)/10;
-				label.Text = "traded for <b><font color='rgb(255, 214, 112)'>".. interface.beautifyNumber(priceEach) .." Gold".. (quantity > 1 and " each" or "") .."</font></b>"
+				label.Text = "traded for <b>".. interface.beautifyNumber(priceEach) .." Gold".. (quantity > 1 and " each" or "") .."</b>"
 				
 				local costDiff = math.round(((itemInfo.Gold/(quantity))-itemInfo.AverageCost)/itemInfo.AverageCost * 100)/100;
 				if math.abs(costDiff) > 0.01 then
@@ -204,11 +204,14 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 		if modBranchConfigurations.Wanderer ~= nil then
 			local npcProfileLib = modNpcProfileLibrary:Find(modBranchConfigurations.Wanderer.Name);
 			
-			local str = "Wanderer ".. npcProfileLib.Class 
-				..", <b><font color='#".. modNpcProfileLibrary.ClassColors[npcProfileLib.Class]:ToHex()
-				.."'>".. modBranchConfigurations.Wanderer.Name 
-				.."</font></b>, was recently spotted in <b>".. modBranchConfigurations.Wanderer.WorldName
-				.."</b>."
+			local str = `Wandering {
+				npcProfileLib.Class
+			}, <b>{
+				modBranchConfigurations.Wanderer.Name
+			}</b>, was recently spotted in <b>{
+				modBranchConfigurations.Wanderer.WorldName
+			}</b>.`;
+			
 			table.insert(articleList, str);
 		end
 		
@@ -243,8 +246,11 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 		end
 		
 		if articleCache.TopDonor then
-			local str = "The top donor this week is <b>".. articleCache.TopDonor.Name
-				.."</b> by donating up to <font color='rgb(170, 120, 0)'>".. interface.beautifyNumber(articleCache.TopDonor.Value).."</font> Gold!."
+			local str = `The top donor this week is <b>{
+					articleCache.TopDonor.Name
+				}</b> by donating up to <b>{
+					articleCache.TopDonor.Value
+				}</b> Gold!`;
 			table.insert(articleList, str);
 		end
 		
@@ -269,7 +275,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 							table.insert(strList, limitedLib.Stock.." <b>".. itemLib.Name.."</b> limiteds on sale.");
 							
 						elseif limitedLib.Stock > 10 then
-							table.insert(strList, "<b>"..itemLib.Name.."</b> only has <font color='#ff7631'>".. limitedLib.Stock .."</font> left in stock!");
+							table.insert(strList, "<b>"..itemLib.Name.."</b> only has <b>".. limitedLib.Stock .."</b> left in stock!");
 							
 						elseif limitedLib.Stock <= 0 then
 							table.insert(strList, "<b>"..itemLib.Name.."</b> is now sold out.");

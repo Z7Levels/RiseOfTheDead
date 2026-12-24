@@ -6,6 +6,8 @@ local CollectionService = game:GetService("CollectionService");
 local modGlobalVars = shared.require(game.ReplicatedStorage:WaitForChild("GlobalVariables"));
 local modVector = shared.require(game.ReplicatedStorage.Library.Util.Vector);
 local modRandomWorldEvents = shared.require(game.ReplicatedStorage.Library.RandomWorldEvents);
+
+local CURSE_PARTICLE = game.ReplicatedStorage.Particles:WaitForChild("Curse");
 --==
 
 local function getFurthestSpawnPart(playerPositions: {Vector3}): BasePart?
@@ -14,6 +16,7 @@ local function getFurthestSpawnPart(playerPositions: {Vector3}): BasePart?
 
     for _, config in pairs(CollectionService:GetTagged("NpcSpawner")) do
         if not config:IsA("Configuration") then continue end;
+        if config:GetAttribute("SkipRandomEventUse") then continue end;
         local spawnPart = config.Parent;
         if spawnPart == nil or not spawnPart:IsA("BasePart") then continue end;
 
@@ -134,6 +137,22 @@ return function(CutsceneSequence)
 
                 local healthComp: HealthComp = npcClass.HealthComp;
                 healthComp:SetMaxArmor(maxArmor);
+
+                local newCurseParticle = CURSE_PARTICLE:Clone();
+                newCurseParticle.Parent = npcClass.Head;
+
+                local bodyParts = {};
+                for _, obj in pairs(npcClass.Character:GetChildren()) do
+                    if not obj:IsA("BasePart") then continue end;
+                    table.insert(bodyParts, obj);
+                end
+
+                if #bodyParts > 0 then
+                    for a=1, 3 do
+                        local newRCurseParticle = CURSE_PARTICLE:Clone();
+                        newRCurseParticle.Parent = bodyParts[math.random(1, #bodyParts)];
+                    end
+                end
             end;
         };
         if npcClass == nil then

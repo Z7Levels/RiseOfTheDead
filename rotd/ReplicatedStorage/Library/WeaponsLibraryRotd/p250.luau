@@ -1,12 +1,19 @@
 local modWeaponAttributes = shared.require(game.ReplicatedStorage.Library.WeaponsLibrary.WeaponAttributes);
 local modEquipmentClass = shared.require(game.ReplicatedStorage.Library.EquipmentClass);
 --==
+local itemId = script.Name;
+
 local toolPackage = {
-	ItemId = script.Name;
+	ItemId = itemId;
 	Class = "Gun";
 	HandlerType = "GunTool";
 	WeaponClass = "Pistol";
 	Tier = 1;
+
+	-- RightHandIKGrip = itemId;
+
+	-- ThirdPersonLeftGripCFrame = CFrame.new(0.4, 0.7, -2.2) * CFrame.Angles(math.rad(89), math.rad(50), 0);
+	-- ThirdPersonRightGripCFrame = CFrame.new(0, 0.8, -2.2) * CFrame.Angles(math.rad(89), math.rad(50), 0);
 
 	Animations={
 		Core={Id=106976440089912;};

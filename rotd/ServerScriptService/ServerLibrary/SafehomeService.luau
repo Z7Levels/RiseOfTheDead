@@ -214,15 +214,11 @@ function SafehomeClass:ChangeMap(mapId: string)
 
         local newMap: Model = mapModel:Clone();
 
-        -- Move the whole map to the allocated chunk so multiple safehomes
-        -- can coexist in the same world without overlapping.
         local offset = self.ChunkOffset;
         if offset ~= Vector3.zero then
             newMap:PivotTo(CFrame.new(offset));
         end
 
-        -- Personal safehomes get their own container folders so that
-        -- multiple safehomes in the same world do not collide.
         local useContainers = self.FactionTag == nil;
         if useContainers then
             local folderName = self:GetFolderName();
@@ -338,6 +334,7 @@ function SafehomeClass:ChangeMap(mapId: string)
                     self.SpawnBasePart = obj;
                 elseif obj:IsA("SpawnLocation") then
                     self.SpawnLocation = obj;
+
                 end
                 self.Garbage:Tag(obj);
                 obj.Parent = worldTarget;
@@ -367,6 +364,11 @@ function SafehomeClass:ChangeMap(mapId: string)
 
         npcClass.RootPart.Anchored = false;
     end
+
+    local spawnCf = self:GetSpawnCFrame();
+    if spawnCf and self.Owner then
+        self.Owner:SetAttribute("SafehomeSpawnCFrame", spawnCf);
+    end;
 
     self:TeleportPlayersToSpawn();
 

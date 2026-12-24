@@ -109,7 +109,12 @@ function MissionPassInterface.new(super)
 
 		local battlePassSave = modData.Profile and modData.Profile.BattlePassSave;
 
+		local activeEventList = modBattlePassLibrary.Active or {};
 		local activeBpId = modBattlePassLibrary:GetCurActive(battlePassSave);
+		if battlePassSave and battlePassSave.CurActive ~= nil and not table.find(activeEventList, battlePassSave.CurActive) then
+			activeBpId = activeEventList[1];
+			battlePassSave.CurActive = activeBpId;
+		end
 		local battlepassLib = modBattlePassLibrary:Find(activeBpId);
 		
 		local dOYToday = os.date("%j", unixTime); 
@@ -123,7 +128,6 @@ function MissionPassInterface.new(super)
 		
 		PinnedMissionFrame.Size = UDim2.new(leftFrameSizeXAnchor, 0, 0, 90);
 
-		local activeEventList = modBattlePassLibrary.Active or {};
 		local activeIndex = 1;
 		for a=1, #activeEventList do
 			if activeEventList[a] == activeBpId then
@@ -655,6 +659,10 @@ function MissionPassInterface.new(super)
 					battlePassData = modData.Profile and modData.Profile.BattlePassSave or nil;
 
 					activeBpId = battlePassData and battlePassData.CurActive or activeEventList[1];
+					if battlePassData and battlePassData.CurActive ~= nil and not table.find(activeEventList, battlePassData.CurActive) then
+						activeBpId = activeEventList[1];
+						battlePassData.CurActive = activeBpId;
+					end
 					battlepassLib = modBattlePassLibrary:Find(activeBpId) or battlepassLib;
 					module.CurLib = battlepassLib;
 					seasonData = activeBpId and battlePassData and battlePassData.Passes and battlePassData.Passes[activeBpId];

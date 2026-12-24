@@ -5,51 +5,51 @@ local modItemModifierClass = shared.require(game.ReplicatedStorage.Library.ItemM
 local TierDamageLibrary = {
     ["Pistol"] = {
         0.5;
-        0.55;
-        0.6;
+        0.53;
+        0.56;
     };
     ["Submachine Gun"] = {
         0.5;
-        0.55;
-        0.6;
-        0.65;
+        0.53;
+        0.56;
+        0.59;
     };
     ["Shotgun"] = {
         0.3;
-        0.35;
-        0.4;
-        0.45;
+        0.33;
+        0.36;
+        0.39;
     };
     ["Rifle"] = {
         0.3;
-        0.35;
+        0.34;
+        0.38;
         0.4;
-        0.45;
     };
     ["Sniper"] = {
         0.2;
-        0.25;
-        0.3;
+        0.23;
+        0.26;
     };
     ["Heavy machine gun"] = {
         0.5;
-        0.55;
-        0.6;
+        0.52;
+        0.54;
     };
     ["Pyrotechnic"] = {
         0.3;
-        0.35;
-        0.4;
+        0.33;
+        0.36;
     };
     ["Explosive"] = {
         0.2;
-        0.25;
-        0.3;
+        0.23;
+        0.26;
     };
     ["Bow"] = {
         0.2;
-        0.25;
-        0.3;
+        0.24;
+        0.28;
     };
     ["Melee"] = {
         2;

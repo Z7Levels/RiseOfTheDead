@@ -42,27 +42,27 @@ local RANDOM_EVENTS_TABLE = {
         WorldChance = {TheWarehouse=1;  TheUnderground=1; TheMall=1; TheResidentials=1; TheHarbor=1;};
         Duration = NumberRange.new(60*5, 60*8);
     };
-    SafehouseAttack = {
-        BaseChance = 1;
-        Title = "Safehouse Attack";
-        AlertText = "The $Safehouse <b>Safehouse</b> is being apporached by a horde in $TimeLeft..";
-        ActiveText = "The $Safehouse <b>Safehouse</b> is under attack!";
-        SafehouseChance = {["Warehouse"]=1; ["Sunday's"]=1; ["Underbridge"]=1; ["Train Station"]=0.5; ["Mall"]=1; ["Clinic"]=1; ["Community"]=1;};
-        Duration = NumberRange.new(60*3, 60*5);
-    };
+    -- SafehouseAttack = {
+    --     BaseChance = 1;
+    --     Title = "Safehouse Siege";
+    --     AlertText = "The $Safehouse <b>Safehouse</b> is being breached by a horde in $TimeLeft..";
+    --     ActiveText = "The $Safehouse <b>Safehouse</b> is under siege!";
+    --     SafehouseChance = {["Sunday's"]=1; ["Underbridge"]=1; ["Train Station"]=0.5; ["Mall"]=1; ["Clinic"]=1; ["Community"]=1;};
+    --     Duration = NumberRange.new(60*3, 60*5);
+    -- };
     WanderingBoss = {
         BaseChance = 1;
         Title = "Wandering Boss";
         AlertText = "A <b>Wandering</b> $Boss is roaming to $World in $TimeLeft..";
         ActiveText = "A <b>Wandering</b> $Boss is causing chaos in $World!";
-        WorldChance = {TheWarehouse=1; TheUnderground=1; TheMall=1; TheResidentials=1; TheHarbor=1;};
+        WorldChance = {TheUnderground=1; TheMall=1; TheResidentials=1; TheHarbor=1;};
         BossChance = {Tanker=1; Corrosive=0.7; Zpider=0.4;};
     };
     InjuredScavengers = {
         BaseChance = 1;
         Title = "Injured Scavengers";
         AlertText = "Someone in $World is requesting for help in $TimeLeft..";
-        ActiveText = "Help a group of injured scavengers in $World!";
+        ActiveText = "Help the injured scavengers in $World!";
         WorldChance = {TheWarehouse=1; TheUnderground=1; TheMall=1; TheResidentials=1; TheHarbor=1;};
     };
     FlybyPiracy = {
@@ -72,7 +72,7 @@ local RANDOM_EVENTS_TABLE = {
         ActiveText = "Take down the helicopter flying by $World!";
         WorldChance = {TheWarehouse=1; TheMall=1; TheResidentials=1;};
         FactionChance = {Bandits=1; Rats=1;};
-        Duration = NumberRange.new(60*9, 60*10);
+        Duration = NumberRange.new(60*3, 60*5);
     };
 
 };

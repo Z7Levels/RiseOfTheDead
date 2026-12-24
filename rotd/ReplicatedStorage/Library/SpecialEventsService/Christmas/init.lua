@@ -104,6 +104,8 @@ function SpecialEventPackage.onRequire()
             mapDecor.Parent = workspace.Environment;
             
             task.spawn(function()
+                if shared.WorldName == "TheWarehouse" then return end;
+                
                 local winterTreelumSpawns = mapDecor:WaitForChild("WinterTreelumSpawns");
                 winterTreelumSpawns = winterTreelumSpawns:GetChildren();
                 

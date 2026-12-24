@@ -49,18 +49,26 @@ function MissionBoardInterface.new(super)
 
 	local module = {};
 
+	local currentRepeatableMissionList = {};
+	local refreshBoardMissions;
+	local lastBoardSignature;
+
 	module.render = function(missionsList, newMissionList, createListing)
 		local repeatableMissionList = {};
+		
 		for a=1, #missionsList do
 			local rawMission = missionsList[a];
 			local book = modMissionLibrary.Get(rawMission.Id);
-			if book and modMissionLibrary.getTypeKey(book.MissionType) == "Board" then
-				table.insert(repeatableMissionList, {
-					Data=rawMission;
-					Lib=book;
-				});
-			end
+			if book == nil then continue end;
+			if modMissionLibrary.getTypeKey(book.MissionType) ~= "Board" then continue end;
+			
+			table.insert(repeatableMissionList, {
+				Data=rawMission;
+				Lib=book;
+			});
 		end
+
+		currentRepeatableMissionList = repeatableMissionList;
 
 		-- MARK: Repeatable Missions;
 		local dailyBoardBonusFlag = {Percent=0; Time=0;};
@@ -106,8 +114,8 @@ function MissionBoardInterface.new(super)
 				-- MARK: loadBoardMissions()
 				local function loadBoardMissions()
 					countRepeatableMissions = 0;
-					for a=1, #repeatableMissionList do
-						local missionData = repeatableMissionList[a].Data;
+					for a=1, #currentRepeatableMissionList do
+						local missionData = currentRepeatableMissionList[a].Data;
 						if missionData.Type == 1 or missionData.Type == 3 then continue end;
 						countRepeatableMissions = countRepeatableMissions +1;
 					end
@@ -234,8 +242,8 @@ function MissionBoardInterface.new(super)
 
 					local function refreshActiveRepeatable()
 						hasActiveRepeatableMission = false;
-						for a=1, #repeatableMissionList do
-							if repeatableMissionList[a].Data.Type == 1 then
+						for a=1, #currentRepeatableMissionList do
+							if currentRepeatableMissionList[a].Data.Type == 1 then
 								hasActiveRepeatableMission = true;
 							end
 						end
@@ -272,7 +280,7 @@ function MissionBoardInterface.new(super)
 					end)
 
 					-- MARK: Board Missions Rendering
-					if #repeatableMissionList <= 0 then
+					if #currentRepeatableMissionList <= 0 then
 						local emptyLabel = Instance.new("TextLabel");
 						emptyLabel.Name = "EmptyLabel";
 						emptyLabel.BackgroundTransparency = 1;
@@ -287,11 +295,11 @@ function MissionBoardInterface.new(super)
 						end
 
 					end
-					for a=1, #repeatableMissionList do
-						local missionData = repeatableMissionList[a].Data;
+					for a=1, #currentRepeatableMissionList do
+						local missionData = currentRepeatableMissionList[a].Data;
 						if missionData.Type == 1 or missionData.Type == 3 then continue end;
 
-						local missionLib = repeatableMissionList[a].Lib;
+						local missionLib = currentRepeatableMissionList[a].Lib;
 
 						local newButton = templateRMissionButton:Clone() :: TextButton;
 						local titleLabel = newButton:WaitForChild("Title");
@@ -311,6 +319,14 @@ function MissionBoardInterface.new(super)
 						skipHoldButton.Parent = newButton;
 
 						skipHoldDownObj.OnHoldDownConfirm = function()
+							local currentMission = modData:GetMission(missionData.Id);
+							if currentMission == nil or currentMission.Type == 1 or currentMission.Type == 3 then
+								if refreshBoardMissions then
+									refreshBoardMissions();
+								end
+								return;
+							end
+
 							local r = remoteMissionRemote:InvokeServer("MissionBoardSkip", missionData.Id);
 
 							if r and r.Success then
@@ -408,6 +424,14 @@ function MissionBoardInterface.new(super)
 								return;
 							end
 
+							local currentMission = modData:GetMission(missionData.Id);
+							if currentMission == nil or currentMission.Type == 1 or currentMission.Type == 3 then
+								if refreshBoardMissions then
+									refreshBoardMissions();
+								end
+								return;
+							end
+
 							interface:PlayButtonClick();
 
 							local promptButtons = {
@@ -487,6 +511,8 @@ function MissionBoardInterface.new(super)
 					refreshActiveRepeatable();
 				end
 
+				refreshBoardMissions = loadBoardMissions;
+
 				hourlyMissionListing.MouseButton1Click:Connect(function()
 					interface:PlayButtonClick();
 
@@ -528,6 +554,19 @@ function MissionBoardInterface.new(super)
 				isVisible = true;
 			end
 			hourlyMissionListing:SetAttribute("OverrideVisible", isVisible);
+
+			local signatureParts = {};
+			for a=1, #repeatableMissionList do
+				local d = repeatableMissionList[a].Data;
+				table.insert(signatureParts, `{d.Id}:{d.Type}:{d.StartTime or 0}`);
+			end
+			local boardSignature = table.concat(signatureParts, ",");
+			if boardSignature ~= lastBoardSignature then
+				lastBoardSignature = boardSignature;
+				if refreshBoardMissions and RightFrame:FindFirstChild("MissionsBoard") then
+					refreshBoardMissions();
+				end
+			end
 		end
 	end
 

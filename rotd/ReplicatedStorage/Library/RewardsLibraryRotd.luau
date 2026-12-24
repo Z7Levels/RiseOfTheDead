@@ -60,6 +60,33 @@ function library.onRequire()
 			{ItemId="floodlightsbp"; Quantity=1; Chance=1/32;};
 		};
 	};
+
+	library:Add{
+		Id = "flybypiracy_default";
+		Name = "World Event: Flyby Piracy";
+		Rewards={
+			{Index=1; ItemId="metal"; Quantity={Min=140; Max=160}; Chance=1;};
+			{Index=2; ItemId="solarconcentratorbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="fermentationvatbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="hydroponiccapsulebp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="pulleymechanicsbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="biocharkilnbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="bicyclepoweredgeneratorbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="solarwaterstillbp"; Quantity=1; Chance=1;};
+			{Index=2; ItemId="floodlightsbp"; Quantity=1; Chance=1;};
+		};
+	};
+
+	library:Add{
+		Id = "injuredscavengers_default";
+		Name = "World Event: Injured Scavengers";
+		Rewards={
+			{Index=1; ItemId="metal"; Quantity={Min=40; Max=100}; Chance=1;};
+			{Index=1; ItemId="cloth"; Quantity={Min=40; Max=100}; Chance=1;};
+			{Index=1; ItemId="glass"; Quantity={Min=80; Max=100}; Chance=1;};
+			{Index=1; ItemId="wood"; Quantity={Min=80; Max=100}; Chance=1;};
+		};
+	};
 	
 
 	library:Add{
@@ -1166,6 +1193,7 @@ function library.onRequire()
 			{Index=2; ItemId="skateboard"; Recyclable=true; Chance=1;};
 			{Index=2; ItemId="pointguardbulwark"; Recyclable=true; Chance=7/10;};
 			
+			{Index=3; ItemId="radmod"; Recyclable=true; Chance=1/3;};
 		};
 	};
 

@@ -121,17 +121,17 @@ if RunService:IsServer() then
 		local chance = getProcChance(configurations.Rpm);
 		if math.random() > chance then return end;
 
-		local now = workspace:GetServerTimeNow();
+		local curTime = workspace:GetServerTimeNow();
 		local damage = configurations.PreModDamage or 1;
 
 		local statusClass: StatusClassInstance? = statusComp:GetOrDefault(STATUS_ID);
 		if statusClass then
-			statusClass.Expires = now + STATUS_DURATION;
+			statusClass.Expires = curTime + STATUS_DURATION;
 			statusClass.Duration = STATUS_DURATION;
 			
 		else
 			statusComp:Apply(STATUS_ID, {
-				Expires = now + STATUS_DURATION;
+				Expires = curTime + STATUS_DURATION;
 				Duration = STATUS_DURATION;
 				ApplyBy = characterClass;
 				Values = {
@@ -164,14 +164,14 @@ if RunService:IsServer() then
 	end
 
 	function modifierPackage.Binds.WeaponTriggerSpecial(modifier: ItemModifierInstance)
-		local now = workspace:GetServerTimeNow();
+		local curTime = workspace:GetServerTimeNow();
 		local cooldownUntil = modifier.Properties.CooldownUntil;
-		if cooldownUntil and now < cooldownUntil then return end;
+		if cooldownUntil and curTime < cooldownUntil then return end;
 		local activeUntil = modifier.Properties.ActiveUntil;
-		if activeUntil and now < activeUntil then return end;
+		if activeUntil and curTime < activeUntil then return end;
 
-		modifier.Properties.ActiveUntil = now + ACTIVATION_DURATION;
-		modifier.Properties.CooldownUntil = now + ACTIVATION_DURATION + COOLDOWN_DURATION;
+		modifier.Properties.ActiveUntil = curTime + ACTIVATION_DURATION;
+		modifier.Properties.CooldownUntil = curTime + ACTIVATION_DURATION + COOLDOWN_DURATION;
 		modifier:Sync({"ActiveUntil"; "CooldownUntil"});
 
 		local equipmentClass = modifier.EquipmentClass;

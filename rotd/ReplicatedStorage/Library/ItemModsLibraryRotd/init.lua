@@ -50,7 +50,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve; Rate=1.5;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve; Rate=1.5;};
 		};
 	}
 
@@ -169,7 +169,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -325,7 +325,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=5; MaxCost=100; BaseValue=0.05; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -480,7 +480,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=6; MaxCost=110; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=6; MaxCost=110; BaseValue=0.05; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -618,7 +618,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.15; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -738,7 +738,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -823,7 +823,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0; MaxValue=0.15; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -893,7 +893,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.1; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.1; MaxValue=0.2; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve;};
 		};
 	}
 
@@ -962,7 +962,7 @@ function library.onRequire()
 		Module=script.Damage;
 		Category="Damage Mods";
 		Upgrades={
-			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.1; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve; Rate=1.5;};
+			{DataTag="D"; Name="Damage"; Syntax="Upgrade Damage"; MaxLevel=10; BaseCost=10; MaxCost=100; BaseValue=0.05; MaxValue=0.15; TweakBonus=0.1; Scaling=library.ScalingStyle.NaturalCurve; Rate=1.5;};
 		};
 	};
 
@@ -1013,7 +1013,7 @@ function library.onRequire()
 		Module = script.BowFeatherstep;
 		Category = "Rare Mods";
 		Upgrades = {
-			{DataTag="D"; Name="Duration"; Syntax="Increase Hover Duration"; ValueType="Normal"; MaxLevel=5; BaseCost=10; MaxCost=100; BaseValue=4; MaxValue=20; TweakBonus=2; Scaling=library.ScalingStyle.Linear;};
+			{DataTag="D"; Name="Duration"; Syntax="Increase Hover Duration"; ValueType="Normal"; MaxLevel=5; BaseCost=10; MaxCost=100; BaseValue=6; MaxValue=26; TweakBonus=4; Scaling=library.ScalingStyle.Linear;};
 			{DataTag="CD"; Name="Cooldown"; Syntax="Reduce Cooldown"; Prefix=""; Suffix="s"; ValueType="Normal"; MaxLevel=5; BaseCost=10; MaxCost=100; BaseValue=12; MaxValue=4; TweakBonus=1; Scaling=library.ScalingStyle.Linear;};
 		};
 	};
@@ -1249,7 +1249,7 @@ function library.onRequire()
 			Deals damage over time and reduces healing by 45%.
 
 		<b>Radioactive Puddle</b>
-			Enemies touching the puddle are applied with <b>Radioactive</b>.
+			Enemies touching the puddle are applied with <b>Radioactive</b>, puddles also do <b>PreModDamage</b> per second.
 		]];
 		Icon="rbxassetid://71647379455338";
 		BaseTier=1;

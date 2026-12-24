@@ -51,7 +51,8 @@ function projectilePackage.onRequire()
     projectilePackage.ProjectilePrefab = dropletPart;
 
     if RunService:IsServer() then
-        local radioactiveTouchHandler = modTouchHandler.new("RadioactivePuddle", 0.2);
+        local rate = 1/5;
+        local radioactiveTouchHandler = modTouchHandler.new("RadioactivePuddle", rate);
 
         function radioactiveTouchHandler:OnHumanoidTouch(humanoid, hitbox, part)
             local projectile: ProjectileInstance? = projectilePackage.PartList[hitbox];
@@ -74,7 +75,7 @@ function projectilePackage.onRequire()
             healthComp:TakeDamage(DamageData.new{
                 DamageBy = projectile.CharacterClass;
                 StorageItem = projectile.StorageItem;
-                Damage = damage;
+                Damage = (damage * rate);
                 DamageType = "Radioactive";
                 TargetPart = part;
                 _ToolHandler = projectile.ToolHandler;
@@ -113,7 +114,11 @@ function projectilePackage.BindInstance(projectile: ProjectileInstance)
 
     local newDroplet = projectilePackage.ProjectilePrefab:Clone();
     local colorOffset = math.random(-500, 500)/10000;
-    newDroplet.Color = Color3.new(pinkColor.R+colorOffset, pinkColor.G+colorOffset, pinkColor.B+colorOffset);
+    newDroplet.Color = Color3.new(
+        math.clamp(pinkColor.R+colorOffset, 0, 1),
+        math.clamp(pinkColor.G+colorOffset, 0, 1),
+        math.clamp(pinkColor.B+colorOffset, 0, 1)
+    );
 
 	projectile.Part = newDroplet;
 end

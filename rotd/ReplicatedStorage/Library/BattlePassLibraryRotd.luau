@@ -36,7 +36,7 @@ end
 
 function library.onRequire()
 	--MARK: ACTIVE EVENT PASS
-	library.Active = {"rotd3"; "winterfal26"};
+	library.Active = {"rotd3";}; -- "winterfal26"
 
 	-- Event pass Token shop
 	-- library.GiftShop = {

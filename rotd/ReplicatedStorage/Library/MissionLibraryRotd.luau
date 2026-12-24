@@ -2598,29 +2598,29 @@ MissionLibrary.New{
 
 
 -- MARK: 74 - Breach by the Dead
-MissionLibrary.New{
-	MissionId=74;
-	MissionType = MissionLibrary.MissionTypes.Board;
-	Name="Breach by the Dead";
-	Description="Help defend a safehouse from a breach.";
-	Timer=BOARD_TIME_LIMIT;
-	Persistent=true;
-	Checkpoint={
-		{Text="Look for a safehouse which is getting breached right now, there may or may not be one right now.";};
-		{Text="Keep killing zombies and barricade walls until the safehouse breach is over.";};
-	};
-	SaveData={};
-	GuideText="";
-	Tier="Hard";
-	Rewards={
-		{Type="Perks"; Amount=PerksReward.Hard};
-		{Type="Card"; Amount=NumberRange.new(2, 2); Types={"wolf"; "boar";};};
-	};
-	AddRequirements={
-		{Type="Level"; Value=30};
-	};
+-- MissionLibrary.New{
+-- 	MissionId=74;
+-- 	MissionType = MissionLibrary.MissionTypes.Board;
+-- 	Name="Breach by the Dead";
+-- 	Description="Help defend a safehouse from a breach.";
+-- 	Timer=BOARD_TIME_LIMIT;
+-- 	Persistent=true;
+-- 	Checkpoint={
+-- 		{Text="Look for a safehouse which is getting breached right now, there may or may not be one right now.";};
+-- 		{Text="Keep killing zombies and barricade walls until the safehouse breach is over.";};
+-- 	};
+-- 	SaveData={};
+-- 	GuideText="";
+-- 	Tier="Hard";
+-- 	Rewards={
+-- 		{Type="Perks"; Amount=PerksReward.Hard};
+-- 		{Type="Card"; Amount=NumberRange.new(2, 2); Types={"wolf"; "boar";};};
+-- 	};
+-- 	AddRequirements={
+-- 		{Type="Level"; Value=30};
+-- 	};
 	
-};
+-- };
 
 
 -- MARK: 75 - Medical Breakthrough

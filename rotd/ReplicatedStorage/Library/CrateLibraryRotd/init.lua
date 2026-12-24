@@ -31,6 +31,22 @@ function modCrateLibrary.onRequire()
 		EmptyLabel = "Empty Crate";
 	};
 
+	modCrateLibrary.New{
+		Id = "injuredscavengers_default";
+		Name = "Injured Scavengers Crate";
+		PrefabName = "Crate2";
+		StoragePresetId = "rewardcrate";
+		ExpireDuration = 150;
+	};
+
+	modCrateLibrary.New{
+		Id = "flybypiracy_default";
+		Name = "Flyby Piracy Crate";
+		PrefabName = "Crate2";
+		StoragePresetId = "rewardcrate";
+		ExpireDuration = 150;
+	};
+
 	-- MARK: Crate Rewards
 	modCrateLibrary.New{
 		Id = "prisoner";
@@ -235,7 +251,6 @@ function modCrateLibrary.onRequire()
 		RewardsId = "clinicGift";
 		StoragePresetId = "giftcrate";
 	};
-
 
 	modCrateLibrary.New{
 		Id = "harborGift";

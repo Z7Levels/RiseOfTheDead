@@ -1,9 +1,11 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local RunService = game:GetService("RunService");
+local TweenService = game:GetService("TweenService");
 
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modExplosionHandler = shared.require(game.ReplicatedStorage.Library.ExplosionHandler);
+local modRaycastUtil = shared.require(game.ReplicatedStorage.Library.Util.RaycastUtil);
 local DamageData = shared.require(game.ReplicatedStorage.Data.DamageData);
 
 local destructiblePackage = {
@@ -110,65 +112,117 @@ function destructiblePackage.BindDestroy(destructible: DestructibleInstance, dam
     local burntTexture = game.ReplicatedStorage.Prefabs.Textures:WaitForChild("Burnt");
 
     local model = destructible.Model;
-    local targetPart = damageData.TargetPart or model:FindFirstChildWhichIsA("BasePart");
-    local targetPos = targetPart.Position;
+    local heliRoot = model.PrimaryPart;
     
-    modAudio.Play("VechicleExplosion", targetPos);
-    modAudio.Play("Explosion4", targetPos);
+    local function startCrashSpiral(startPosition: Vector3, targetPosition: Vector3, onImpact: (Vector3) -> ())
+        local offset = Vector3.new(startPosition.X - targetPosition.X, 0, startPosition.Z - targetPosition.Z);
+        local startRadius = offset.Magnitude;
+        local startAngle = math.atan2(offset.Z, offset.X);
+        local totalAngle = math.rad(360);
 
-    local ex = Instance.new("Explosion");
-    ex.DestroyJointRadiusPercent = 0;
-    ex.BlastRadius = 16;
-    ex.BlastPressure = 0;
-    ex.Position = targetPos;
-    ex.Parent = workspace;
-    Debugger.Expire(ex, 1);
-    
-    local hitLayers = modExplosionHandler:Cast(targetPos, {
-        Radius = 16;
-    });
+        local progressValue = Instance.new("NumberValue");
+        progressValue.Name = "CrashProgress";
+        progressValue.Value = 0;
+        progressValue.Parent = heliRoot;
 
-    modExplosionHandler:Process(targetPos, hitLayers, {
-        ExplosionStun = 2;
+        local function getSpiralCFrame(progress: number): CFrame
+            local radius = startRadius * (1 - progress);
+            local angle = startAngle + totalAngle * progress;
+            local x = targetPosition.X + math.cos(angle) * radius;
+            local z = targetPosition.Z + math.sin(angle) * radius;
+            local y = startPosition.Y + (targetPosition.Y - startPosition.Y) * (progress * progress);
+            local position = Vector3.new(x, y, z);
 
-        DamageOrigin = targetPos;
-        OnPartHit = modExplosionHandler.GenericOnPartHit;
+            local nextProgress = math.min(progress + 0.01, 1);
+            local nextRadius = startRadius * (1 - nextProgress);
+            local nextAngle = startAngle + totalAngle * nextProgress;
+            local nextX = targetPosition.X + math.cos(nextAngle) * nextRadius;
+            local nextZ = targetPosition.Z + math.sin(nextAngle) * nextRadius;
+            local nextY = startPosition.Y + (targetPosition.Y - startPosition.Y) * (nextProgress * nextProgress);
+            local nextPosition = Vector3.new(nextX, nextY, nextZ);
 
-        BindDamageDataNew = function(dmgData: DamageData)
-            local damageTo: EntityClass = dmgData.DamageTo :: EntityClass;
-
-            if damageTo.ClassName == "NpcClass" then
-                local npcClass: NpcClass = damageTo :: NpcClass;
-                local isBasicEnemy = npcClass.Properties.BasicEnemy == true;
-                dmgData.Damage = npcClass.HealthComp.MaxHealth * (isBasicEnemy and math.random(40, 60)/100 or math.random(10, 20)/100);
-                
-                if npcClass.Properties.HasElectronics then
-                    npcClass.StatusComp:Apply("StrongRoot", {
-                        Expires = workspace:GetServerTimeNow() + 5;
-                        Duration = 5;
-                    });
-                end
-
-            elseif damageTo.ClassName == "Destructible" then
-                local destructible: DestructibleInstance = damageTo :: DestructibleInstance;
-                dmgData.Damage = math.floor(destructible.HealthComp.MaxHealth * 0.334);
-
-            elseif damageTo.ClassName == "PlayerClass" then
-                dmgData.Damage = 100;
-
+            local direction = nextPosition - position;
+            local flatDirection = Vector3.new(direction.X, 0, direction.Z);
+            local yaw = 0;
+            if flatDirection.Magnitude > 1e-3 then
+                flatDirection = flatDirection.Unit;
+                yaw = math.atan2(-flatDirection.Z, flatDirection.X);
             end
-        end;
-    });
+            local pitch = math.atan2(direction.Y, math.max(flatDirection.Magnitude, 1e-3));
+            local roll = math.rad(25) * progress;
 
+            return CFrame.new(position) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(0, 0, pitch) * CFrame.Angles(roll, 0, 0);
+        end
+
+        local heartbeatConnection: RBXScriptConnection? = nil;
+        local activeCrashTween: Tween? = nil;
+
+        local function cleanup()
+            if heartbeatConnection then
+                heartbeatConnection:Disconnect();
+                heartbeatConnection = nil;
+            end
+            if activeCrashTween then
+                activeCrashTween:Cancel();
+                activeCrashTween = nil;
+            end
+            if progressValue and progressValue.Parent then
+                progressValue:Destroy();
+            end
+        end
+
+        heartbeatConnection = RunService.Heartbeat:Connect(function()
+            if not workspace:IsAncestorOf(model) then
+                cleanup();
+                return;
+            end
+            model:PivotTo(getSpiralCFrame(progressValue.Value));
+        end);
+
+        local crashTween = TweenService:Create(
+            progressValue,
+            TweenInfo.new(4, Enum.EasingStyle.Linear),
+            {Value = 0.9}
+        );
+        activeCrashTween = crashTween;
+        crashTween.Completed:Connect(function(state)
+            if state ~= Enum.PlaybackState.Completed then
+                cleanup();
+                return;
+            end
+            local impactPosition = getSpiralCFrame(1).Position;
+            cleanup();
+            onImpact(impactPosition);
+        end);
+        crashTween:Play();
+    end
+
+    local destroyPosition = model:GetPivot().Position;
+    local groundHit = modRaycastUtil.getGround(destroyPosition, 256);
+    local targetPosition = groundHit and groundHit.Position or destroyPosition;
+
+    local nearestPlayerClasses = shared.modPlayers.PositionsOctree:KNearestNeighborsSearch(destroyPosition, 1, 1024);
+    local nearestPlayerClass: PlayerClass? = nearestPlayerClasses[1];
+    if nearestPlayerClass then
+        targetPosition = nearestPlayerClass:GetCFrame().Position;
+    end
+
+    local debrisParts, motorJoints = {}, {};
     for _, child in pairs(model:GetDescendants()) do
         if child:IsA("Seat") then
             child:Destroy();
 
-        elseif child:IsA("BasePart") then
+            
+        elseif child:IsA("BasePart") then 
             if child.Transparency == 1 then
-                child:Destroy();
+                if child.Name ~= "Root" then
+                    child:Destroy();
+                end
 
             else
+                child.CollisionGroup = "Debris";
+                table.insert(debrisParts, child);
+
                 for a=1, 6 do
                     if math.random(1, 2) ~= 1 then continue end;
                     local newBurntTexture: Texture = burntTexture:Clone();
@@ -179,12 +233,75 @@ function destructiblePackage.BindDestroy(destructible: DestructibleInstance, dam
             end
 
         elseif child:IsA("Motor6D") then
-            if math.random(1, 3) == 1 then 
-                child:Destroy();
-            end
+            table.insert(motorJoints, child);
 
         end
+        
     end
+    startCrashSpiral(destroyPosition, targetPosition, function(impactPosition)
+        modAudio.Play("VechicleExplosion", targetPosition);
+        modAudio.Play("Explosion4", targetPosition);
+
+        local ex = Instance.new("Explosion");
+        ex.DestroyJointRadiusPercent = 0;
+        ex.BlastRadius = 32;
+        ex.BlastPressure = 0;
+        ex.Position = targetPosition;
+        ex.Parent = workspace;
+        Debugger.Expire(ex, 1);
+        
+        game.Debris:AddItem(model.PrimaryPart, 0);
+        for _, motor in pairs(motorJoints) do
+            if math.random(1, 3) == 1 then 
+                motor:Destroy();
+            end
+        end
+        for _, debrisPart in pairs(debrisParts) do
+            if not debrisPart:IsDescendantOf(workspace) then continue end;
+            debrisPart.Anchored = false;
+
+            local dir = debrisPart.Position - targetPosition;
+            if dir.Magnitude < 1e-3 then
+                dir = Vector3.new(math.random(-1, 1), 1, math.random(-1, 1));
+            end
+            dir = (dir.Unit + Vector3.new(0, 0.5, 0)).Unit;
+
+            debrisPart:ApplyImpulse(dir * debrisPart.AssemblyMass * 100);
+            debrisPart:ApplyAngularImpulse(Vector3.new(math.random(), math.random(), math.random()) * debrisPart.AssemblyMass * 10);
+        end
+
+        destructible.Config:SetAttribute("CrashImpactPosition", impactPosition);
+        
+        local hitLayers = modExplosionHandler:Cast(targetPosition, {
+            Radius = 32;
+        });
+
+        modExplosionHandler:Process(targetPosition, hitLayers, {
+            ExplosionStun = 2;
+
+            DamageOrigin = targetPosition;
+            OnPartHit = modExplosionHandler.GenericOnPartHit;
+
+            BindDamageDataNew = function(dmgData: DamageData)
+                local damageTo: EntityClass = dmgData.DamageTo :: EntityClass;
+
+                if damageTo.ClassName == "NpcClass" then
+                    local npcClass: NpcClass = damageTo :: NpcClass;
+                    local isBasicEnemy = npcClass.Properties.BasicEnemy == true;
+                    dmgData.Damage = npcClass.HealthComp.MaxHealth * (isBasicEnemy and 1 or math.random(10, 20)/100);
+
+                elseif damageTo.ClassName == "Destructible" then
+                    local destructible: DestructibleInstance = damageTo :: DestructibleInstance;
+                    dmgData.Damage = math.floor(destructible.HealthComp.MaxHealth * 0.334);
+
+                elseif damageTo.ClassName == "PlayerClass" then
+                    dmgData.Damage = 90;
+
+                end
+            end;
+        });
+
+    end);
 end
 
 return destructiblePackage;

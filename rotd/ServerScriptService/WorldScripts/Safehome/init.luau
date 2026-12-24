@@ -144,17 +144,26 @@ function WorldCore.onRequire()
         end)
 
         shared.modPlayers.OnPlayerSpawn:Connect(function(playerClass: PlayerClass, character: Model)
-            if playerClass:GetInstance() ~= localPlayer then return end; 
+            local player: Player = playerClass:GetInstance();
+            if player ~= localPlayer then return end; 
 
-            local spawnCframe = character:GetPivot();
+            local function updateSafehomeMarker()
+                local spawnCFrame = player:GetAttribute("SafehomeSpawnCFrame") :: CFrame;
+                if spawnCFrame == nil then return end;
 
-            local factionTag = workspace:GetAttribute("FactionHeadquarters");
-            local factionColor = workspace:GetAttribute("FactionColor");
-            local markerTag = factionTag or "Safehome";
+                local spawnPosition = spawnCFrame.Position + Vector3.new(0, 10, 0);
 
-            local markerPoint = spawnCframe.Position + Vector3.new(0, 10, 0);
-            modMarkers.SetMarker(markerTag, markerPoint, markerTag, modMarkers.MarkerTypes.Waypoint);
-            modMarkers.SetColor(markerTag, factionColor or Color3.fromRGB(110, 179, 217));
+                local factionTag = workspace:GetAttribute("FactionHeadquarters");
+                local factionColor = workspace:GetAttribute("FactionColor");
+                local markerTag = factionTag or "Safehome";
+
+                modMarkers.SetMarker(markerTag, spawnPosition, markerTag, modMarkers.MarkerTypes.Waypoint);
+                modMarkers.SetColor(markerTag, factionColor or Color3.fromRGB(110, 179, 217));
+            end
+
+            updateSafehomeMarker();
+            playerClass.CharacterGarbage:Tag(player:GetAttributeChangedSignal("SafehomeSpawnCFrame"):Connect(updateSafehomeMarker))
+            
         end)
     end
 end

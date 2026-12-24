@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local RunService = game:GetService("RunService");
 local CollectionService = game:GetService("CollectionService");
 
+local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modGlobalVars = shared.require(game.ReplicatedStorage:WaitForChild("GlobalVariables"));
 local modVector = shared.require(game.ReplicatedStorage.Library.Util.Vector);
 local modRewardsLibrary = shared.require(game.ReplicatedStorage.Library.RewardsLibrary);
@@ -18,8 +19,12 @@ local function getSpawnCFrameNear(playerPos: Vector3, spawnName: string): CFrame
     local regions = {};
     for _, config in pairs(CollectionService:GetTagged("NpcSpawner")) do
         if not config:IsA("Configuration") then continue end;
+
+        if config:GetAttribute("HordeOverrunDisabled") then continue end;
+
         local spawnPart = config.Parent;
         if spawnPart == nil or not spawnPart:IsA("BasePart") then continue end;
+
         table.insert(regions, {
             CFrame = spawnPart.CFrame;
             Size = spawnPart.Size;
@@ -101,6 +106,8 @@ if RunService:IsServer() then
 end
 
 return function(CutsceneSequence)
+    local hordeGrowlSndPlayed = false;
+
     CutsceneSequence:Initialize(function(params)
         local eventInfo = params.EventInfo or params;
 
@@ -113,11 +120,18 @@ return function(CutsceneSequence)
         local endTime = eventInfo.EndTime or (os.time() + 60*5);
 
         local budget = HORDE_BUDGET;
+        local budgetRestoreCooldown = tick();
+
         local spawnedZombies = {};
         local playerNextSpawnTick = {};
 
         while os.time() < endTime do
             task.wait(0.5);
+
+            if tick() > budgetRestoreCooldown then
+                budgetRestoreCooldown = tick()+1;
+                budget = math.clamp(budget+1, 0, HORDE_BUDGET-1);
+            end
 
             for _, player in pairs(game.Players:GetPlayers()) do
                 if not player:IsDescendantOf(game.Players) then continue end;
@@ -262,6 +276,14 @@ return function(CutsceneSequence)
                     end
                     
                 end
+
+                if budget ~= HORDE_BUDGET then
+                    if hordeGrowlSndPlayed == false then
+                        hordeGrowlSndPlayed = true;
+                        modAudio.Play("HordeGrowl", workspace);
+                    end
+                end
+                
             end
         end
     end)

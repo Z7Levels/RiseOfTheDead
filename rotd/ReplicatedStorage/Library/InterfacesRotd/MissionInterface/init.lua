@@ -206,7 +206,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 
 		local needCount = tonumber(mission.ObjectivesCompleted[objName]);
 		local objectiveAmount = obj.Amount or missionSaveData.Amount or 1;
-		desc = string.gsub(desc, "$Amount", needCount and objectiveAmount and objectiveAmount == needCount and needCount or (objectiveAmount - (needCount or 0)).."/"..objectiveAmount);
+		desc = string.gsub(desc, "$Amount", needCount and objectiveAmount and objectiveAmount == needCount and needCount or (objectiveAmount - (needCount or 1)).."/"..objectiveAmount);
 		desc = string.gsub(desc, "$ItemName", itemlib and itemlib.Name or itemId or "");
 		
 		for k, v in pairs(missionSaveData) do
