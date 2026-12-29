@@ -118,7 +118,11 @@ end
 
 -- MARK: David Handler
 Dialogues.David.DialogueHandler = function(player, dialog, data, mission)
-	local cooperChar = workspace.Entity:FindFirstChild("Cooper");
+	local cooperNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+		if npcClass.Player then return end;
+		return npcClass.Name == "Cooper";
+	end);
+	local cooperChar = cooperNpcClass and cooperNpcClass.Character;
 
 	local saveFlag = mission.SaveData.Flags;
 
@@ -420,7 +424,11 @@ end
 
 -- MARK: Cooper Handler
 Dialogues.Cooper.DialogueHandler = function(player, dialog, data, mission)
-	local davidChar = workspace.Entity:FindFirstChild("David");
+	local davidNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+		if npcClass.Player then return end;
+		return npcClass.Name == "David";
+	end);
+	local davidChar = davidNpcClass and davidNpcClass.Character;
 	local saveFlag = mission.SaveData.Flags;
 
 	if mission.Type ~= 1 then return end;

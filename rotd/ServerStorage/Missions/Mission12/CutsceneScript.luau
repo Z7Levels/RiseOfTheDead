@@ -84,7 +84,7 @@ return function(CutsceneSequence)
 				masonNpcClass = modNpcs.spawn2({
 					Name = "Mason";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				});
 			end
 

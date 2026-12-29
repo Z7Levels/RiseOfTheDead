@@ -11,8 +11,8 @@ local modVector = shared.require(game.ReplicatedStorage.Library.Util.Vector);
 
 local HELICOPTER_MODEL_NAME = "BanditHelicopterRig";
 local HELICOPTER_NAME = "FlybyPiracyHelicopter";
-local FLY_SPEED = 18; -- studs per second
-local MIN_FLIGHT_DURATION = 180;
+local FLY_SPEED = 18;
+local MIN_FLIGHT_DURATION = 120;
 local REWARD_CRATE_ID = "flybypiracy_default";
 local CRATE_GROUND_OFFSET = 0.5;
 
@@ -223,6 +223,9 @@ return function(CutsceneSequence)
             {Value = endCFrame}
         );
         activeTween = flightTween;
+
+        destructConfig:SetAttribute("FlightSpeed", distance/flightDuration);
+
         flightTween.Completed:Connect(function(state)
             if resolved then return end;
             if state ~= Enum.PlaybackState.Completed then return end;

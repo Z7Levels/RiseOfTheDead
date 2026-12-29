@@ -7,6 +7,8 @@ local npcPackage = {
     Name = "Bloater";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+    
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 7;

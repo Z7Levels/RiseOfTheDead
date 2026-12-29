@@ -10,6 +10,7 @@ local localPlayer = game.Players.LocalPlayer;
 
 local modConfigurations = shared.require(game.ReplicatedStorage.Library:WaitForChild("Configurations"));
 local modBranchConfigurations = shared.require(game.ReplicatedStorage:WaitForChild("Library"):WaitForChild("BranchConfigurations"));
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modInteractables = shared.require(game.ReplicatedStorage.Library.Interactables);
 local modKeyBindsHandler = shared.require(game.ReplicatedStorage.Library.KeyBindsHandler);
 local modGameModeLibrary = shared.require(game.ReplicatedStorage.Library.GameModeLibrary);
@@ -789,7 +790,8 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 				local namesList = modNpcProfileLibrary:GetKeys();
 				for a=1, #namesList do
 					local npcName = namesList[a];
-					local npcRootPart = workspace.Entity:FindFirstChild(npcName) and workspace.Entity[npcName].PrimaryPart;
+					local npcChar = modEntity.AllContainer:FindFirstChild(npcName, true);
+					local npcRootPart = npcChar.PrimaryPart;
 
 					local npcLib = modNpcProfileLibrary:Find(npcName);
 					if npcLib.Class ~= "Hidden" then
@@ -961,7 +963,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 	end)
 
 
-	interface.Garbage:Tag(workspace.Entity.ChildAdded:Connect(function(child)
+	interface.Garbage:Tag(CollectionService:GetInstanceAddedSignal("NpcEntity"):Connect(function(child)
 		if not child:IsA("Model") then return end;
 		task.wait(0.5);
 		
@@ -981,7 +983,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 			
 		end
 	end))
-	interface.Garbage:Tag(workspace.Entity.ChildRemoved:Connect(function(child)
+	interface.Garbage:Tag(CollectionService:GetInstanceRemovedSignal("NpcEntity"):Connect(function(child)
 		for id, _ in pairs(dynamicObjects) do
 			if child:IsA("Model") and dynamicObjects[id].Object == child.PrimaryPart then
 				binds.RemoveDynamic(id);

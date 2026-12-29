@@ -35,7 +35,7 @@ return function(CutsceneSequence)
 				hilbertNpcClass = modNpcs.spawn2{
 					Name = "Hilbert";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 					BindSetup = function(npcClass: NpcClass)
 						npcClass.RootPart.Anchored = true;
 					end;

@@ -1,5 +1,7 @@
 local modStatusClass = shared.require(game.ReplicatedStorage.Library.StatusLibrary.StatusClass);
 --==
+local RunService = game:GetService("RunService");
+
 local statusPackage = {
     Id = "ToxicBarrage";
     Icon = "";
@@ -10,16 +12,18 @@ local statusPackage = {
 };
 
 local faces = {Enum.NormalId.Back; Enum.NormalId.Bottom; Enum.NormalId.Front; Enum.NormalId.Left; Enum.NormalId.Right; Enum.NormalId.Top;};
+local toxinTexture = game.ReplicatedStorage.Prefabs.Textures:WaitForChild("ToxinTexture");
+
 function statusPackage.BindApply(statusClass: StatusClassInstance)
     statusClass.Values.ImmunityReduction = statusClass.Values.ImmunityReduction or 0.5;
 
-    local toxinTexture = game.ReplicatedStorage.Prefabs.Textures:WaitForChild("ToxinTexture");
+    if RunService:IsServer() then return end;
 
     local entityClass: EntityClass = statusClass.StatusOwner :: EntityClass;
 
     local model = entityClass.Model or entityClass.Character;
     if model == nil then return end;
-
+            
     local bodyParts = model:GetDescendants();
     for a=1, #bodyParts do
         if bodyParts[a]:IsA("BasePart") 
@@ -33,7 +37,6 @@ function statusPackage.BindApply(statusClass: StatusClassInstance)
             end
         end
     end
-    
 end
 
 return modStatusClass.new(statusPackage);

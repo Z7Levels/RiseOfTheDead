@@ -22,6 +22,8 @@ end
 
 local faces = {Enum.NormalId.Back; Enum.NormalId.Bottom; Enum.NormalId.Front; Enum.NormalId.Left; Enum.NormalId.Right; Enum.NormalId.Top;};
 function statusPackage.RadioactiveEffect(targetModel: Model, garbageHandler: GarbageHandler)
+    if RunService:IsServer() then return end;
+
     local bodyParts = targetModel:GetDescendants();
 
     local function applyRadioactiveShader(bodyPart: BasePart)
@@ -49,45 +51,47 @@ function statusPackage.RadioactiveEffect(targetModel: Model, garbageHandler: Gar
 end
 
 function statusPackage.BindApply(statusClass: StatusClassInstance)
-    if RunService:IsClient() then return end;
+    if RunService:IsServer() then
+        local characterClass: CharacterClass = statusClass.StatusOwner :: CharacterClass;
+        local healthComp: HealthComp? = characterClass.HealthComp;
+        if healthComp == nil or healthComp.IsDead then return end;
 
-    local characterClass: CharacterClass = statusClass.StatusOwner :: CharacterClass;
-    local healthComp: HealthComp? = characterClass.HealthComp;
-    if healthComp == nil or healthComp.IsDead then return end;
+        local modifier: ItemModifierInstance = characterClass.Configurations:GetModifier(statusPackage.Id) :: ItemModifierInstance;
+        if modifier == nil then
+            modifier = characterClass.Configurations.newModifier(statusPackage.Id) :: ItemModifierInstance;
+            modifier.Name = statusPackage.Name;
+            modifier.Tags.StatusMod = true;
 
-    local modifier: ItemModifierInstance = characterClass.Configurations:GetModifier(statusPackage.Id) :: ItemModifierInstance;
-    if modifier == nil then
-        modifier = characterClass.Configurations.newModifier(statusPackage.Id) :: ItemModifierInstance;
-        modifier.Name = statusPackage.Name;
-        modifier.Tags.StatusMod = true;
+            function modifier.Binds.CharacterClassDoDamage(
+                modifier: ItemModifierInstance, 
+                targetClass: CharacterClass, 
+                damageData: DamageData
+            )
+                if damageData.Damage == nil then return end;
+                local prevDmg = damageData.Damage;
 
-        function modifier.Binds.CharacterClassDoDamage(
-            modifier: ItemModifierInstance, 
-            targetClass: CharacterClass, 
-            damageData: DamageData
-        )
-            if damageData.Damage == nil then return end;
-            local prevDmg = damageData.Damage;
+                damageData.Damage = damageData.Damage * modifier.Properties.Reduction;
+            end
 
-            damageData.Damage = damageData.Damage * modifier.Properties.Reduction;
+            function modifier.Binds.CharacterClassTakenDamage(modifier: ItemModifierInstance, damageData: DamageData)
+                if damageData.Damage == nil then return end;
+                if damageData.DamageType ~= "Heal" then return end;
+
+                local prevDmg = damageData.Damage;
+                damageData.Damage = damageData.Damage * modifier.Properties.Reduction;
+            end
         end
 
-        function modifier.Binds.CharacterClassTakenDamage(modifier: ItemModifierInstance, damageData: DamageData)
-            if damageData.Damage == nil then return end;
-            if damageData.DamageType ~= "Heal" then return end;
+        modifier.Properties.Reduction = statusClass.Values.Reduction;
 
-            local prevDmg = damageData.Damage;
-            damageData.Damage = damageData.Damage * modifier.Properties.Reduction;
-        end
-    end
+        characterClass.Configurations:AddModifier(modifier);
+        characterClass.WieldComp:RefreshCharacterModifiers();
 
-    modifier.Properties.Reduction = statusClass.Values.Reduction;
 
-    characterClass.Configurations:AddModifier(modifier);
-    characterClass.WieldComp:RefreshCharacterModifiers();
+    elseif RunService:IsClient() then
+        if statusClass.Character == nil then return end;
+        statusPackage.RadioactiveEffect(statusClass.Character, statusClass.Garbage);
 
-    if characterClass.ClassName == "NpcClass" and characterClass.Character then
-        statusPackage.RadioactiveEffect(characterClass.Character, statusClass.Garbage);
     end
 end
 

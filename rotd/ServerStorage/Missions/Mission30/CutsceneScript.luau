@@ -4,6 +4,7 @@ local RunService = game:GetService("RunService");
 
 local localPlayer = game.Players.LocalPlayer;
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 local modPlayerNpcs = shared.require(game.ReplicatedStorage.Library.PlayerNpcs);
 
@@ -271,7 +272,7 @@ return function(CutsceneSequence)
 							MissionId = MISSION_ID;
 							CFrame = mallStanSpawn;
 						};
-						modReplicationManager.SetClientParent(player, patrickNpcClass.Character, workspace.Entity);
+						modEntity.setVisible(player, patrickNpcClass.Character, true);
 						
 					elseif mission.ProgressionPoint == 5 then
 						stanNpcClass:ToggleInteractable(false);

@@ -111,9 +111,7 @@ return function(CutsceneSequence)
     CutsceneSequence:Initialize(function(params)
         local eventInfo = params.EventInfo or params;
 
-        if RunService:IsStudio() then
-            Debugger:StudioWarn(`Testing in studio;`);
-        elseif eventInfo.World ~= nil and shared.WorldName ~= eventInfo.World then
+        if eventInfo.World ~= nil and shared.WorldName ~= eventInfo.World then
             return;
         end
 

@@ -76,7 +76,7 @@ return function(CutsceneSequence)
 			walterNpcClass = modNpcs.spawn2{
 				Name = "Walter";
 				Player = player;
-				ReplicateOut = true;
+				VisibleToOnlyOwner = true;
 			};
 			walterNpcClass:TeleportHide();
 		end

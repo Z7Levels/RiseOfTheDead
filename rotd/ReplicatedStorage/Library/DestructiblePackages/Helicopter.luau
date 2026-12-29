@@ -1,7 +1,6 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local RunService = game:GetService("RunService");
-local TweenService = game:GetService("TweenService");
 
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modExplosionHandler = shared.require(game.ReplicatedStorage.Library.ExplosionHandler);
@@ -106,25 +105,34 @@ function destructiblePackage.BindNew(destructible: DestructibleInstance)
 
 end
 
+
+local BURNT_TEXTURE = game.ReplicatedStorage.Prefabs.Textures:WaitForChild("Burnt");
 function destructiblePackage.BindDestroy(destructible: DestructibleInstance, damageData, players)
     Debugger:Warn("Helicopter destroy");
-
-    local burntTexture = game.ReplicatedStorage.Prefabs.Textures:WaitForChild("Burnt");
 
     local model = destructible.Model;
     local heliRoot = model.PrimaryPart;
     
+    local flightSpeed = destructible.Config:GetAttribute("FlightSpeed") or 10;
+
     local function startCrashSpiral(startPosition: Vector3, targetPosition: Vector3, onImpact: (Vector3) -> ())
         local offset = Vector3.new(startPosition.X - targetPosition.X, 0, startPosition.Z - targetPosition.Z);
         local startRadius = offset.Magnitude;
         local startAngle = math.atan2(offset.Z, offset.X);
         local totalAngle = math.rad(360);
 
+        local spiralSpeedFactor = math.sqrt(totalAngle*totalAngle + 1);
+        local initialProgressSpeed = math.max(flightSpeed, 0.1) / math.max(startRadius * spiralSpeedFactor, 1e-3);
+        local CRASH_DURATION = 3;
+        local accelFactor = 1.8 / (initialProgressSpeed * CRASH_DURATION) - 1;
+        local progressAcceleration = (accelFactor - 1) * initialProgressSpeed / CRASH_DURATION;
+
         local progressValue = Instance.new("NumberValue");
         progressValue.Name = "CrashProgress";
         progressValue.Value = 0;
         progressValue.Parent = heliRoot;
 
+        local spinYaw, spinLasped = 0, nil;
         local function getSpiralCFrame(progress: number): CFrame
             local radius = startRadius * (1 - progress);
             local angle = startAngle + totalAngle * progress;
@@ -151,20 +159,22 @@ function destructiblePackage.BindDestroy(destructible: DestructibleInstance, dam
             local pitch = math.atan2(direction.Y, math.max(flatDirection.Magnitude, 1e-3));
             local roll = math.rad(25) * progress;
 
-            return CFrame.new(position) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(0, 0, pitch) * CFrame.Angles(roll, 0, 0);
+            if spinLasped then  
+                spinYaw += (tick()-spinLasped) *progress
+            end;
+            spinLasped = tick();
+
+            return CFrame.new(position) * CFrame.Angles(0, yaw + spinYaw, 0) * CFrame.Angles(0, 0, pitch) * CFrame.Angles(roll, 0, 0);
         end
 
         local heartbeatConnection: RBXScriptConnection? = nil;
-        local activeCrashTween: Tween? = nil;
+        local crashStartTime = os.clock();
+        local impactFired = false;
 
         local function cleanup()
             if heartbeatConnection then
                 heartbeatConnection:Disconnect();
                 heartbeatConnection = nil;
-            end
-            if activeCrashTween then
-                activeCrashTween:Cancel();
-                activeCrashTween = nil;
             end
             if progressValue and progressValue.Parent then
                 progressValue:Destroy();
@@ -176,25 +186,26 @@ function destructiblePackage.BindDestroy(destructible: DestructibleInstance, dam
                 cleanup();
                 return;
             end
-            model:PivotTo(getSpiralCFrame(progressValue.Value));
-        end);
 
-        local crashTween = TweenService:Create(
-            progressValue,
-            TweenInfo.new(4, Enum.EasingStyle.Linear),
-            {Value = 0.9}
-        );
-        activeCrashTween = crashTween;
-        crashTween.Completed:Connect(function(state)
-            if state ~= Enum.PlaybackState.Completed then
-                cleanup();
+            local elapsed = os.clock() - crashStartTime;
+            local progress = initialProgressSpeed * elapsed + 0.5 * progressAcceleration * elapsed * elapsed;
+            if progress >= 0.9 then
+                progress = 0.9;
+                progressValue.Value = progress;
+                model:PivotTo(getSpiralCFrame(progress));
+
+                if not impactFired then
+                    impactFired = true;
+                    local impactPosition = getSpiralCFrame(1).Position;
+                    cleanup();
+                    onImpact(impactPosition);
+                end
                 return;
             end
-            local impactPosition = getSpiralCFrame(1).Position;
-            cleanup();
-            onImpact(impactPosition);
+
+            progressValue.Value = progress;
+            model:PivotTo(getSpiralCFrame(progress));
         end);
-        crashTween:Play();
     end
 
     local destroyPosition = model:GetPivot().Position;
@@ -225,7 +236,7 @@ function destructiblePackage.BindDestroy(destructible: DestructibleInstance, dam
 
                 for a=1, 6 do
                     if math.random(1, 2) ~= 1 then continue end;
-                    local newBurntTexture: Texture = burntTexture:Clone();
+                    local newBurntTexture: Texture = BURNT_TEXTURE:Clone();
                     newBurntTexture.Face = Enum.NormalId:FromValue(math.random(0, 5)) :: Enum.NormalId;
                     newBurntTexture.Parent = child;
                 end

@@ -2,6 +2,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modHealthComponent = shared.require(game.ReplicatedStorage.Components.HealthComponent);
 local DamageData = shared.require(game.ReplicatedStorage.Data.DamageData);
@@ -40,7 +41,7 @@ function interactablePackage.init(super) -- Server/Client
 
         local character = interactable.Config.Parent;
 
-        if not workspace.Entity:IsAncestorOf(character) then return end;
+        if not modEntity.AllContainer:IsAncestorOf(character) then return end;
         if character:FindFirstChildWhichIsA("Humanoid") == nil then return end;
 
         local healthComp: HealthComp? = modHealthComponent.getByModel(character);

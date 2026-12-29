@@ -74,7 +74,13 @@ local RANDOM_EVENTS_TABLE = {
         FactionChance = {Bandits=1; Rats=1;};
         Duration = NumberRange.new(60*3, 60*5);
     };
-
+    -- Weaponsmith = {
+    --     BaseChance = 1;
+    --     Title = "Roaming Weaponsmith";
+    --     AlertText = "A roaming weaponsmith is passing by $Safehouse <b>Safehouse</b> in $TimeLeft..";
+    --     ActiveText = "A roaming weaponsmith is currently at $Safehouse <b>Safehouse</b>";
+    --     SafehouseChance = {["Warehouse"]=1; ["Sunday's"]=1; ["Underbridge"]=1; ["Train Station"]=0.5; ["Mall"]=1; ["Clinic"]=1; ["Community"]=1; ["Harbor"]=1;};
+    -- };
 };
 RandomWorldEvents.EventsTable = RANDOM_EVENTS_TABLE;
 

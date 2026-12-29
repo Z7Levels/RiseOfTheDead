@@ -143,6 +143,10 @@ function Spawner:RequestSpawn()
             playerCount = math.max(playerCount, 3);
         end
 
+        if shared.gameConfig.BranchName == "Dev" then
+            playerCount = game.Players.MaxPlayers;
+        end
+
         local spawnCount = minCount + math.ceil(playerCount/game.Players.MaxPlayers * maxCount);
         if maxCount == 1 then
             spawnCount = 1;

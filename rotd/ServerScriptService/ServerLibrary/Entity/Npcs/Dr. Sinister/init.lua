@@ -7,6 +7,8 @@ local npcPackage = {
     Name = "Dr. Sinister";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 8;

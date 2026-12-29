@@ -961,7 +961,7 @@ function modBranchConfigurations.onRequire()
             modConfigurations.Set("SpawnProtectionTimer", 120);
             modConfigurations.Set("DisableMapItems", false);
             modConfigurations.Set("ExpireDeployables", true);
-            modConfigurations.Set("NaturalSpawnLimit", 50);
+            modConfigurations.Set("NaturalSpawnLimit", shared.gameConfig.BranchName == "Dev" and 200 or 50);
             workspace:SetAttribute("RecomputePathThreshold", 1);
             
         else

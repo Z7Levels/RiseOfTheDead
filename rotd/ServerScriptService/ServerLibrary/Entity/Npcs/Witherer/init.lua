@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local RunService = game:GetService("RunService");
 local CollectionService = game:GetService("CollectionService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modStatusEffects = shared.require(game.ReplicatedStorage.Library.StatusEffects);
 local modRaycastUtil = shared.require(game.ReplicatedStorage.Library.Util.RaycastUtil);
 local modMath = shared.require(game.ReplicatedStorage.Library.Util.Math);
@@ -213,7 +214,7 @@ function npcPackage.Spawned(npcClass: NpcClass)
     end
 
     npcClass.OnThink:Connect(function()
-		if not workspace.Entity:IsAncestorOf(properties.EyePrefab) then return end;
+		if not modEntity.AllContainer:IsAncestorOf(properties.EyePrefab) then return end;
         local origin = properties.EyePrefab:GetPivot();
         
         local overlapParam = OverlapParams.new();

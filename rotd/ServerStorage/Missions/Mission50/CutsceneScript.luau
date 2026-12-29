@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local localPlayer = game.Players.LocalPlayer;
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 local modInteractables = shared.require(game.ReplicatedStorage.Library.Interactables);
@@ -97,7 +98,7 @@ return function(CutsceneSequence)
 				Name = "Bunny Man";
 				CFrame = bmSpawn;
 				Player = player;
-				ReplicateOut = true;
+				VisibleToOnlyOwner = true;
 			};
 		end
 		
@@ -139,10 +140,13 @@ return function(CutsceneSequence)
 
 				elseif mission.ProgressionPoint == 2 then
 					bunnymanNpcClass:ToggleInteractable(true);
-					for _, obj in pairs(workspace.Entity:GetChildren()) do
-						if obj.Name == "Cultist" then
-							obj:Destroy();
-						end
+					local cultistNpcClasses = modNpcs.listNpcClasses(function(npcClass: NpcClass)
+						if npcClass.Player then return end;
+						if npcClass.Name ~= "Cultist" then return end;
+						return true;
+					end);
+					for a=1, #cultistNpcClasses do
+						cultistNpcClasses[a]:Destroy();
 					end
 					
 					bunnymanNpcClass:SetCFrame(bmSpawn);
@@ -300,14 +304,12 @@ return function(CutsceneSequence)
 					
 					task.spawn(function()
 						while true do
-							local endLoop = true;
-							for _, obj in pairs(workspace.Entity:GetChildren()) do
-								if obj.Name == "Cultist" then
-									endLoop = false;
-									break;
-								end
-							end
-							if endLoop then break; end;
+							local cultistNpcClass = modNpcs.matchNpc(function(npcClass: NpcClass)
+								if npcClass.Player then return end;
+								if npcClass.Name ~= "Cultist" then return end;
+								return true;
+							end);
+							if cultistNpcClass == nil then break; end;
 							if not character:IsDescendantOf(workspace) then return end;
 							task.wait(1);
 							print("cultist alive");

@@ -216,7 +216,7 @@ function SpecialEventPackage.onRequire()
                     ItemId = itemId;
                     Quantity = quantity;
                     SpawnCFrame = spawnCf;
-                    DespawnDuration = false;
+                    DespawnDuration = 60;
                     SharedDrop = true;
                 };
             end
@@ -234,7 +234,11 @@ function SpecialEventPackage.onRequire()
         local interactPart = interactable.Part;
         local spawnPosition = interactPart.Position;
         
-        if workspace.Entity:FindFirstChild("Winter Treelum") == nil then
+        local winterTreelumNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+            if npcClass.Player then return end;
+            return npcClass.Name == "Winter Treelum";
+        end);
+        if winterTreelumNpcClass == nil then
             shared.Notify(game.Players:GetPlayers(), "A Winter Treelum has been awokened.", "Important");
             game.Debris:AddItem(interactPart.Parent, 0);
             task.wait(1);

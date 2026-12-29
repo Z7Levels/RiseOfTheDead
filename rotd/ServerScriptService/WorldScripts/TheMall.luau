@@ -28,7 +28,7 @@ function WorldCore.onRequire()
                 mollyNpcClass = shared.modNpcs.spawn2{
                     Name = "Molly";
                     Player = player;
-                    ReplicateOut = true;
+                    VisibleToOnlyOwner = true;
                 };
             end
         end, 999);

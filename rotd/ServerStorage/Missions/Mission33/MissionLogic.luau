@@ -2,6 +2,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 
 local MissionLogic = {};
@@ -16,17 +17,25 @@ if RunService:IsServer() then
 		local function OnChanged(firstRun)
 			if mission.Type == 2 then -- OnAvailable
 				if shared.WorldName == "TheMall" then
-					local patrickPrefab = workspace.Entity:FindFirstChild("Patrick");
+					local patrickNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+						if npcClass.Player then return end;
+						return npcClass.Name == "Patrick";
+					end);
+					local patrickPrefab = patrickNpcClass and patrickNpcClass.Character;
 					if patrickPrefab then
-						modReplicationManager.SetClientParent(player, patrickPrefab, workspace.Entity);
+						modEntity.setVisible(player, patrickPrefab, true);
 					end
 				end
 				
 			elseif mission.Type == 1 then -- OnActive
 				if shared.WorldName ==  "TheMall" then
-					local patrickPrefab = workspace.Entity:FindFirstChild("Patrick");
+					local patrickNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+						if npcClass.Player then return end;
+						return npcClass.Name == "Patrick";
+					end);
+					local patrickPrefab = patrickNpcClass and patrickNpcClass.Character;
 					if patrickPrefab then
-						modReplicationManager.SetClientParent(player, patrickPrefab, workspace.Entity);
+						modEntity.setVisible(player, patrickPrefab, true);
 					end
 				end
 
@@ -68,7 +77,7 @@ if RunService:IsServer() then
 					if patrickClass then
 						local mission58 = missionProfile:Get(58);
 						if mission.Redo and mission58 and mission58.Type == 3 then
-							modReplicationManager.SetClientParent(player, patrickClass.Character, game.ReplicatedStorage);
+							modEntity.setVisible(player, patrickClass.Character, false);
 						end
 					end
 				end

@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local CollectionService = game:GetService("CollectionService");
 local TweenService = game:GetService("TweenService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modStatusEffects = shared.require(game.ReplicatedStorage.Library.StatusEffects);
 local modTouchHandler = shared.require(game.ReplicatedStorage.Library.TouchHandler);
 local modHealthComponent = shared.require(game.ReplicatedStorage.Components.HealthComponent);
@@ -81,11 +82,11 @@ function Component:__call(duration)
 	local touchHandler = Component.DizzyCloudTouchHandler;
 
 	task.spawn(function()
-		local folder = workspace.Entities:FindFirstChild("DizzyCloud");
+		local folder = modEntity.DeadContainer:FindFirstChild("DizzyCloud");
 		if folder == nil then
 			folder = Instance.new("Folder");
 			folder.Name = "DizzyCloud";
-			folder.Parent = workspace.Entities;
+			folder.Parent = modEntity.DeadContainer;
 		end
 
 		local deathPos = npcClass.RootPart.Position;

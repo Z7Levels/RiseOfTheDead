@@ -1,5 +1,7 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
+
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modEquipmentClass = shared.require(game.ReplicatedStorage.Library.EquipmentClass);
 local modConfigurations = shared.require(game.ReplicatedStorage.Library.Configurations);
@@ -71,8 +73,8 @@ function toolPackage.BuildStructure(prefab: Model, optionalPacket)
 
 	local hitBox: BasePart = prefab:WaitForChild("Hitbox") :: BasePart;
 	hitBox.Touched:Connect(function(hitPart)
-		if not workspace.Entity:IsAncestorOf(hitPart) 
-		or not workspace.Entity:IsAncestorOf(hitPart.Parent) then return end;
+		if not modEntity.AllContainer:IsAncestorOf(hitPart) 
+		or not modEntity.AllContainer:IsAncestorOf(hitPart.Parent) then return end;
 		local hitParent = hitPart.Parent;
 
 		local healthComp: HealthComp? = modHealthComponent.getByModel(hitParent);

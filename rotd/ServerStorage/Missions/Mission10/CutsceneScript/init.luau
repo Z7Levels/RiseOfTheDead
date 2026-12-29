@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local localPlayer = game.Players.LocalPlayer;
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 local modInteractables = shared.require(game.ReplicatedStorage.Library.Interactables);
@@ -20,6 +21,15 @@ else
 	
 end
 
+local function getJeffersonModel()
+	local jeffersonNpcClass: NpcClass? = modNpcs.matchNpc(function(npcClass: NpcClass)
+		if npcClass.Player then return end;
+		if npcClass.Name ~= "Jefferson" then return end;
+		return true;
+	end);
+	return jeffersonNpcClass and jeffersonNpcClass.Character;
+end
+
 --== Script;
 return function(CutsceneSequence)
 	if not modBranchConfigurations.IsWorld("TheWarehouse") then Debugger:Warn("Invalid place for cutscene ("..script.Name..")"); return; end;
@@ -31,7 +41,10 @@ return function(CutsceneSequence)
 		if mission == nil then return end;
 			
 		if modMission:IsComplete(player, MISSION_ID) then
-			modReplicationManager.SetClientParent(player, workspace.Entity.Jefferson, nil);
+			local jeffersonModel = getJeffersonModel();
+			if jeffersonModel then
+				modReplicationManager.SetClientParent(player, jeffersonModel, nil);
+			end
 			return;
 		end
 		
@@ -59,7 +72,10 @@ return function(CutsceneSequence)
 				
 			elseif mission.Type == 3 then -- OnComplete
 				task.delay(30, function()
-					modReplicationManager.SetClientParent(player, workspace.Entity.Jefferson, nil);
+					local jeffersonModel = getJeffersonModel();
+					if jeffersonModel then
+						modReplicationManager.SetClientParent(player, jeffersonModel, nil);
+					end
 				end)
 				mission.OnChanged:Disconnect(OnChanged);
 				

@@ -2,6 +2,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local TweenService = game:GetService("TweenService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAoeHighlight = shared.require(game.ReplicatedStorage.Particles.AoeHighlight);
 local modProjectile = shared.require(game.ReplicatedStorage.Library.Projectile);
 
@@ -81,7 +82,7 @@ function Hazard:Tick()
 	exitPoint = exitPoint * lookAtCf.Rotation;
 
 	self.JetPrefab:PivotTo(entryOrigin);
-	self.JetPrefab.Parent = workspace.Entities;
+	self.JetPrefab.Parent = modEntity.DeadContainer;
 	
 	local jetFlyByTween = TweenService:Create(self.JetPrimary, TweenInfo.new(5, Enum.EasingStyle.Linear), {CFrame=exitPoint;});
 	jetFlyByTween.Completed:Once(function()
@@ -103,7 +104,7 @@ function Hazard:Tick()
 			local new = modAoeHighlight.newCylinder(timeToImpact+0.1);
 			new.CFrame = targetCFrame;
 			new.Size = Vector3.new(4, 4, 2);
-			new.Parent = workspace.Entities;
+			new.Parent = modEntity.DeadContainer;
 
 			TweenService:Create(new, TweenInfo.new(timeToImpact, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut), {Size = Vector3.new(impactRadius, impactRadius, 4)}):Play();
 

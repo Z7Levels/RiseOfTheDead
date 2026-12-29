@@ -52,15 +52,15 @@ return function(CutsceneSequence)
 
 				elseif mission.Type == 1 then -- OnActive
 					if mission.ProgressionPoint == 4 then
-						local new = script.Parent:WaitForChild("Vehicle Repair Manual"):Clone();
-						new.Parent = workspace.Interactables;
+						local newRepairManual = script.Parent:WaitForChild("Vehicle Repair Manual"):Clone();
+						newRepairManual.Parent = workspace.Interactables;
 
 						local newInteractConfig = modInteractables.createInteractable("Collectible");
 						newInteractConfig:SetAttribute("_Id", "vrm");
 						newInteractConfig:SetAttribute("_Label", "Vehicle Repair Manual");
-						newInteractConfig.Parent = new;
+						newInteractConfig.Parent = newRepairManual;
 						
-						modReplicationManager.ReplicateOut(player, new);
+						modReplicationManager.ReplicateOut(player, newRepairManual);
 					end
 
 				elseif mission.Type == 3 then -- OnComplete

@@ -7,6 +7,8 @@ local npcPackage = {
     Name = "Growler";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 8;
@@ -45,7 +47,7 @@ local npcPackage = {
     };
 
     DynamicLevelScaling = {
-        WalkSpeed = function(lvl) return math.clamp(15 + math.floor(lvl/10), 1, 30); end;
+        WalkSpeed = function(lvl) return math.clamp(15 + math.floor(lvl/10), 1, 25); end;
         MaxHealth = function(lvl) return 49+(math.max(50*lvl, 200)); end;
         AttackDamage = function(lvl) return math.min(10+(lvl/3), 100); end;
     };

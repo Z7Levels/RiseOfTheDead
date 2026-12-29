@@ -6,6 +6,8 @@ local npcPackage = {
     Name = "Ticks";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+    
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 5;

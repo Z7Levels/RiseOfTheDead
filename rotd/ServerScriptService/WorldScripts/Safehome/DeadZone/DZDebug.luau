@@ -16,6 +16,7 @@ local BLUE = Color3.fromRGB(0, 128, 255);
 
 local mapFolder: Folder? = nil;
 local mapParts: { [string]: Part } = {};
+local chunkModels: { [string]: Model } = {};
 local mapVersion: number? = nil;
 local drawing = false;
 
@@ -35,9 +36,27 @@ local function sampleKey(sx: number, sz: number): string
     return `{sx}:{sz}`;
 end
 
+local function getOrCreateChunkModel(folder: Folder, cx: number, cz: number): Model
+    local key = DeadZone.chunkKey(cx, cz);
+    local existing = chunkModels[key];
+    if existing ~= nil and existing.Parent ~= nil then
+        return existing;
+    end
+
+    local model = Instance.new("Model");
+    model.Name = `Chunk_{key}`;
+    model.Parent = folder;
+    chunkModels[key] = model;
+    return model;
+end
+
+local function sampleToChunkCoord(sample: number, samplesPerChunk: number): number
+    return math.floor((sample + samplesPerChunk / 2) / samplesPerChunk);
+end
+
 local function isSampleOverSafehomeChunk(sx: number, sz: number, samplesPerChunk: number): boolean
-    local cx = math.floor(sx / samplesPerChunk);
-    local cz = math.floor(sz / samplesPerChunk);
+    local cx = sampleToChunkCoord(sx, samplesPerChunk);
+    local cz = sampleToChunkCoord(sz, samplesPerChunk);
     for _, chunkVec in ipairs(DeadZone.SAFEHOME_CHUNKS) do
         if chunkVec.X == cx and chunkVec.Y == cz then
             return true;
@@ -54,8 +73,8 @@ local function collectSampleTiles(samplesPerChunk: number): { [string]: Vector2 
             return;
         end
 
-        local baseX = cx * samplesPerChunk;
-        local baseZ = cz * samplesPerChunk;
+        local baseX = cx * samplesPerChunk - samplesPerChunk / 2;
+        local baseZ = cz * samplesPerChunk - samplesPerChunk / 2;
         for ox = 0, samplesPerChunk - 1 do
             for oz = 0, samplesPerChunk - 1 do
                 local sx = baseX + ox;
@@ -137,6 +156,7 @@ function DeadZoneDebug.drawNoiseMap()
     local folder = getOrCreateMapFolder();
     if mapFolder ~= folder then
         table.clear(mapParts);
+        table.clear(chunkModels);
         mapFolder = folder;
         if #folder:GetChildren() > 0 then
             folder:ClearAllChildren();
@@ -155,6 +175,10 @@ function DeadZoneDebug.drawNoiseMap()
         local sx, sz = sample.X, sample.Y;
         local part = mapParts[key];
         if part == nil or part.Parent == nil then
+            local cx = sampleToChunkCoord(sx, samplesPerChunk);
+            local cz = sampleToChunkCoord(sz, samplesPerChunk);
+            local chunkModel = getOrCreateChunkModel(folder, cx, cz);
+
             part = Instance.new("Part");
             part.Name = `Noise_{sx}_{sz}`;
             part.Anchored = true;
@@ -170,7 +194,7 @@ function DeadZoneDebug.drawNoiseMap()
             part.Material = Enum.Material.SmoothPlastic;
             part.TopSurface = Enum.SurfaceType.Smooth;
             part.BottomSurface = Enum.SurfaceType.Smooth;
-            part.Parent = folder;
+            part.Parent = chunkModel;
             mapParts[key] = part;
         end
 
@@ -185,6 +209,13 @@ function DeadZoneDebug.drawNoiseMap()
         created += 1;
         if created % MAP_YIELD_INTERVAL == 0 then
             task.wait();
+        end
+    end
+
+    for key, model in pairs(chunkModels) do
+        if model.Parent == nil or #model:GetChildren() == 0 then
+            model:Destroy();
+            chunkModels[key] = nil;
         end
     end
 

@@ -1,5 +1,6 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modProjectile = shared.require(game.ReplicatedStorage.Library.Projectile);
 local modRaycastUtil = shared.require(game.ReplicatedStorage.Library.Util.RaycastUtil);
@@ -343,7 +344,7 @@ function treePackage.ThrowJunk(npcClass: NpcClass)
     );
     modProjectile.serverSimulate(projectileInstance, {
         Velocity = velocity;
-        ExcludeInstances = {workspace.Entity; workspace.Entities;};
+        ExcludeInstances = {modEntity.LocalContainer; modEntity.GlobalContainer; modEntity.DeadContainer;};
     });
 
     task.wait(5);
@@ -401,7 +402,7 @@ function treePackage.Idle(npcClass: NpcClass)
 
         if math.random(1, idleGrowlRandom) == 1 then
             npcClass.PlayAnimation("Idle");
-            modAudio.Play(`ZombieIdle{math.random(1,4)}`, npcClass.RootPart).PlaybackSpeed = math.random(80, 120)/100;
+            modAudio.play(`ZombieIdle{math.random(1,4)}`, npcClass.RootPart, {Pitch = math.random(80, 120)/100});
             
         elseif math.random(1, idleMoveRandom) == 1 then
             npcClass.Move:SetMoveSpeed("set", "walk", math.random(3, 6), npcClass.Move.MoveSpeedPriority.Idle);

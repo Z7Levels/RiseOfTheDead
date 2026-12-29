@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modHealthComponent = shared.require(game.ReplicatedStorage.Components.HealthComponent);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modVector = shared.require(game.ReplicatedStorage.Library.Util.Vector);
@@ -567,30 +568,41 @@ function treePackage.RandomFollow(npcClass: NpcClass)
     local rootPart = npcClass.RootPart;
 
     if npcClass.Move.IsMoving then return end;
-    
+
+    local selfPos = rootPart.Position;
     local pickAlly = nil;
-    local entitiesFolder = workspace.Entity:GetChildren();
-    if #entitiesFolder then
-        local closestEntity = nil;
-        local closestDist = math.huge;
-        for a=1, 5 do
-            local entityModel = table.remove(entitiesFolder, math.random(1, #entitiesFolder));
-            local entityPos = entityModel:GetPivot().Position;
-            local dist = (entityPos - npcClass.RootPart.Position).Magnitude;
-            if dist < closestDist then
-                closestEntity = entityModel;
-                closestDist = dist;
-            end
-        end
-        if closestDist <= 30 then
-            pickAlly = closestEntity;
+    local closestDist = math.huge;
+
+    local nearbyNpcClasses = shared.modNpcs.Octree:RadiusSearch(selfPos, 30);
+    for a=1, #nearbyNpcClasses do
+        local allyClass: NpcClass = nearbyNpcClasses[a];
+        if allyClass == npcClass then continue end;
+        if allyClass.HealthComp.IsDead then continue end;
+
+        local dist = (allyClass.RootPart.Position - selfPos).Magnitude;
+        if dist < closestDist then
+            pickAlly = allyClass;
+            closestDist = dist;
         end
     end
 
-    local rngVec = (modVector.RandomUnitVector(3) * 20);
-    local targetPos = pickAlly and pickAlly:GetPivot().Position or rootPart.Position + Vector3.new(rngVec.X, 0, rngVec.Z);
+    local targetPos;
+    if pickAlly then
+        if closestDist <= 6 then return end;
 
-    npcClass.Move:SetMoveSpeed("set", "sprint", properties.SprintSpeed or 18, 2, 2);
+        local allyPos = pickAlly.RootPart.Position;
+        local dirFromAlly = modVector.CleanUnitVec(selfPos, allyPos);
+        if dirFromAlly == Vector3.zero then
+            local rng2d = modVector.RandomUnitVector(2);
+            dirFromAlly = Vector3.new(rng2d.X, 0, rng2d.Y);
+        end
+        targetPos = allyPos + dirFromAlly * 6;
+    else
+        local rng2d = modVector.RandomUnitVector(2);
+        targetPos = selfPos + Vector3.new(rng2d.X, 0, rng2d.Y) * math.random(12, 24);
+    end
+
+    npcClass.Move:SetMoveSpeed("set", "sprint", properties.SprintSpeed or 18, npcClass.Move.MoveSpeedPriority.Idle, 2);
     npcClass.Move:MoveTo(targetPos);
 end
 

@@ -44,6 +44,10 @@ Survival.RunIndex = 1;
 Survival.MaxEnemyNpcClasses = MAX_ENEMY_NPCS;
 
 function Survival.onRequire()
+	if shared.gameConfig.BranchName == "Dev" then
+		MAX_ENEMY_NPCS = 100;
+	end
+	
 	shared.modEventService:OnInvoked("Storage_OnOpen", function(event: EventPacket, ...)
 		local player: Player? = event.Player;
 		if player == nil then return end;

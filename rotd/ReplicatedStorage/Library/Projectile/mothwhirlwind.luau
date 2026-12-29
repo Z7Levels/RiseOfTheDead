@@ -4,6 +4,7 @@ local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 local CollectionService = game:GetService("CollectionService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 
 local projectilePackage = {
@@ -126,7 +127,7 @@ function projectilePackage.BindArcStepped(projectile: ProjectileInstance, arcPoi
 
     local prevGroundPoint = projectile.Properties.GroundPoint;
     if prevGroundPoint == nil then
-        whirlwindModel.Parent = workspace.Entities;
+        whirlwindModel.Parent = modEntity.DeadContainer;
         whirlwindCFrameTag.Value = CFrame.new(groundPoint);
     end
     projectile.Properties.GroundPoint = groundPoint;

@@ -43,6 +43,9 @@ local remoteEquipmentClass = modRemotesManager:Get("EquipmentClass");
 local remoteUpgradeStorage = modRemotesManager:Get("UpgradeStorage");
 
 local debounceCache = {};
+
+local MAX_MOD_CAP = 5;
+local MOD_SLOT_LVLS = {5, 10, 15, 20};
 --== Script;
 if modItemModsLibrary then
 	for itemId, modLib in pairs(modItemModsLibrary.Library) do
@@ -513,6 +516,22 @@ function remoteModHandler.OnServerInvoke(player, interactPart, action, modifierS
 		end
 		
 		if compatible ~= true then return 5 end;
+		
+		local existingModCount = 0;
+		local existingStorageForMod = activeSave.Storages[siid];
+		if existingStorageForMod then
+			existingModCount = existingStorageForMod:Loop();
+		end
+		
+		if existingModCount >= MAX_MOD_CAP then return 1; end
+		if existingModCount >= 1 then
+			if modItemsLibrary:HasTag(storageItem.ItemId, "Gun") then
+				local requiredLevel = MOD_SLOT_LVLS[existingModCount];
+				local weaponLevel = storageItem.Values and storageItem.Values.L or 0;
+				
+				if requiredLevel and weaponLevel < requiredLevel then return 7; end
+			end
+		end
 		
 		local storageForMod = activeSave.Storages[siid];
 		if storageForMod == nil then

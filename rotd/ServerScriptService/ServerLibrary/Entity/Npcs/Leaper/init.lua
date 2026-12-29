@@ -4,6 +4,8 @@ local npcPackage = {
     Name = "Leaper";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+    
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 6;
@@ -41,7 +43,7 @@ local npcPackage = {
     };
 
     DynamicLevelScaling = {
-        WalkSpeed = function(lvl) return math.clamp(16 + math.floor(lvl/15), 1, 30); end;
+        WalkSpeed = function(lvl) return math.clamp(16 + math.floor(lvl/15), 1, 25); end;
         MaxHealth = function(lvl) return 59+(math.max(40*lvl, 60)); end;
         AttackDamage = function(lvl) return math.min(10+(lvl/10), 100); end;
     };

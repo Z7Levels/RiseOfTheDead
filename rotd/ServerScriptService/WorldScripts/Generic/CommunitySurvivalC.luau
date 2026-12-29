@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local RunService = game:GetService("RunService");
 
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modClothingLibrary = shared.require(game.ReplicatedStorage.Library.ClothingLibrary);
 local modGameModeLibrary = shared.require(game.ReplicatedStorage.Library.GameModeLibrary);
@@ -81,7 +82,7 @@ function WorldCore.InitGameController()
         local charModel = npcClass.Character;
         
         task.spawn(function()
-            while workspace.Entity:IsAncestorOf(charModel) do
+            while modEntity.AllContainer:IsAncestorOf(charModel) do
                 task.wait(5);
                 local pivot = charModel:GetPivot();
                 if pivot.Y <= 200 then

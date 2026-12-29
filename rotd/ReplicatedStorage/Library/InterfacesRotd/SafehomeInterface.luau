@@ -6,6 +6,7 @@ local localPlayer = game.Players.LocalPlayer;
 
 local modNpcProfileLibrary = shared.require(game.ReplicatedStorage.Library.NpcProfileLibrary);
 local modRemotesManager = shared.require(game.ReplicatedStorage.Library:WaitForChild("RemotesManager"));
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modConfigurations = shared.require(game.ReplicatedStorage.Library.Configurations);
 local modKeyBindsHandler = shared.require(game.ReplicatedStorage.Library.KeyBindsHandler);
 local modSafehomesLibrary = shared.require(game.ReplicatedStorage.Library.SafehomesLibrary);
@@ -382,7 +383,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 					local new = templateSurvivorsListing:Clone();
 					local viewportFrame = new:WaitForChild("ViewportFrame");
 
-					local npcPrefab = workspace.Entity:FindFirstChild(name);
+					local npcPrefab = modEntity.AllContainer:FindFirstChild(name, true);
 					if npcPrefab then
 						npcPrefab = npcPrefab:Clone();
 						local camera = Instance.new("Camera");

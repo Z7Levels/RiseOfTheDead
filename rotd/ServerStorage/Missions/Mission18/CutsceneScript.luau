@@ -167,7 +167,7 @@ return function(CutsceneSequence)
 				carlsonNpcClass = modNpcs.spawn2{
 					Name = "Carlson";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 
@@ -176,7 +176,7 @@ return function(CutsceneSequence)
 				erikNpcClass = modNpcs.spawn2{
 					Name = "Erik";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 
@@ -185,7 +185,7 @@ return function(CutsceneSequence)
 				dianaNpcClass = modNpcs.spawn2{
 					Name = "Diana";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 

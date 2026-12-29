@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modAoeHighlight = shared.require(game.ReplicatedStorage.Particles.AoeHighlight);
 local DamageData = shared.require(game.ReplicatedStorage.Data.DamageData);
@@ -41,7 +42,7 @@ local function flashCylinder(cframe)
     local newCylinder = modAoeHighlight.newCylinder(1);
     newCylinder.CFrame = cframe
     newCylinder.Size = Vector3.new(2, 2, 1);
-    newCylinder.Parent = workspace.Entities;
+    newCylinder.Parent = modEntity.DeadContainer;
 
     TweenService:Create(newCylinder, TweenInfo.new(0.45), {Size = Vector3.new(diameter, diameter, 1)}):Play();
     task.wait(0.45);
@@ -120,7 +121,7 @@ function treePackage.Strike(npcClass: NpcClass)
     local newCylinder = modAoeHighlight.newCylinder(2.3);
     newCylinder.CFrame = groundCframe
     newCylinder.Size = Vector3.new(2, 2, 1);
-    newCylinder.Parent = workspace.Entities;
+    newCylinder.Parent = modEntity.DeadContainer;
     
     TweenService:Create(newCylinder, TweenInfo.new(0.4), {Size = Vector3.new(diameter, diameter, 1)}):Play();
     task.wait(0.5);

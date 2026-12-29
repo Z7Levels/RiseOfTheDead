@@ -2,9 +2,10 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 
 local MissionLogic = {};
 local RunService = game:GetService("RunService");
-local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 
-local missionId = 30;
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
+
+local MISSION_ID = 30;
 if RunService:IsServer() then
 	local modMission = shared.require(game.ServerScriptService.ServerLibrary.Mission);
 	
@@ -14,20 +15,28 @@ if RunService:IsServer() then
 		local function OnChanged(firstRun)
 			if mission.Type == 3 then -- OnComplete
 				if shared.WorldName == "TheMall" then
-					local patrickPrefab = workspace.Entity:FindFirstChild("Patrick");
+					local patrickNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+						if npcClass.Player then return end;
+						return npcClass.Name == "Patrick";
+					end);
+					local patrickPrefab = patrickNpcClass and patrickNpcClass.Character;
 					if patrickPrefab then
 						local mission58 = missionProfile:Get(58);
 						if mission.Redo and mission58 and mission58.Type == 3 then
-							modReplicationManager.SetClientParent(player, patrickPrefab, game.ReplicatedStorage);
+							modEntity.setVisible(player, patrickPrefab, false);
 						end
 					end
 				end
 
 			else
 				if shared.WorldName == "TheMall" then
-					local patrickPrefab = workspace.Entity:FindFirstChild("Patrick");
+					local patrickNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+						if npcClass.Player then return end;
+						return npcClass.Name == "Patrick";
+					end);
+					local patrickPrefab = patrickNpcClass and patrickNpcClass.Character;
 					if patrickPrefab then
-						modReplicationManager.SetClientParent(player, patrickPrefab, workspace.Entity);
+						modEntity.setVisible(player, patrickPrefab, true);
 					end
 				end
 				

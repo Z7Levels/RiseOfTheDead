@@ -43,7 +43,7 @@ return function(CutsceneSequence)
 				revasNpcClass = modNpcs.spawn2{
 					Name = "Revas";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 				revasNpcClass:TeleportHide();
 
@@ -115,7 +115,7 @@ return function(CutsceneSequence)
 				revasNpcClass = modNpcs.spawn2{
 					Name = "Revas";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 				revasNpcClass:TeleportHide();
 			end
@@ -464,7 +464,7 @@ return function(CutsceneSequence)
 				revasNpcClass = modNpcs.spawn2{
 					Name = "Revas";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 
 				revasNpcClass:TeleportHide();

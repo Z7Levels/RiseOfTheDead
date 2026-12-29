@@ -7,6 +7,7 @@ local CollectionService = game:GetService("CollectionService");
 local localPlayer = game.Players.LocalPlayer;
 local camera = workspace.CurrentCamera;
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modToolHandler = shared.require(game.ReplicatedStorage.Library.ToolHandler);
 local modRemotesManager = shared.require(game.ReplicatedStorage.Library.RemotesManager);
 local modItemsLibrary = shared.require(game.ReplicatedStorage.Library.ItemsLibrary);
@@ -431,7 +432,7 @@ if RunService:IsClient() then -- MARK: Client
 			for _, planModel: Model in pairs(plans) do
 				if planModel:GetAttribute("Owner") ~= localPlayer.Name then continue end;
 				
-				planModel.Parent = workspace.Entities;
+				planModel.Parent = modEntity.DeadContainer;
 			end
 		end
 		handler.Garbage:Tag(plansFolder.ChildAdded:Connect(loadPlans));

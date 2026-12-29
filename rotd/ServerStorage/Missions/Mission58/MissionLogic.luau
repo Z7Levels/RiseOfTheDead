@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local MissionLogic = {};
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modNpcProfileLibrary = shared.require(game.ReplicatedStorage.Library.NpcProfileLibrary);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 
@@ -31,7 +32,7 @@ if RunService:IsServer() then
 					end);
 
 					if patrickClass then
-						modReplicationManager.SetClientParent(player, patrickClass.Character, game.ReplicatedStorage);
+						modEntity.setVisible(player, patrickClass.Character, false);
 					end
 					Debugger:Warn("Hide Patrick 1");
 					
@@ -46,7 +47,7 @@ if RunService:IsServer() then
 					end);
 
 					if patrickClass then
-						modReplicationManager.SetClientParent(player, patrickClass.Character, workspace.Entity);
+						modEntity.setVisible(player, patrickClass.Character, true);
 					end
 
 				end
@@ -64,9 +65,11 @@ if RunService:IsServer() then
 								end);
 
 								if mission.ProgressionPoint >= 1 and mission.ProgressionPoint <= 3 then
-									modReplicationManager.SetClientParent(player, caitlinClass.Character, workspace.Entity);
+									modEntity.setVisible(player, caitlinClass.Character, true);
+
 								elseif mission.ProgressionPoint > 4 then
-									modReplicationManager.SetClientParent(player, caitlinClass.Character, game.ReplicatedStorage);
+									modEntity.setVisible(player, caitlinClass.Character, false);
+									
 								end
 							end
 
@@ -109,7 +112,8 @@ if RunService:IsServer() then
 						return true;
 					end);
 					if patrickClass then
-						modReplicationManager.SetClientParent(player, patrickClass.Character, game.ReplicatedStorage);
+						modEntity.setVisible(player, patrickClass.Character, false);
+					
 					end
 					Debugger:Warn("Hide Patrick 2");
 

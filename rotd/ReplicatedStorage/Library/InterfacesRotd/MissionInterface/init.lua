@@ -1,5 +1,6 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
+local CollectionService = game:GetService("CollectionService");
 local RunService = game:GetService("RunService");
 local TextService = game:GetService("TextService");
 local TweenService = game:GetService("TweenService");
@@ -11,6 +12,7 @@ local modRemotesManager = shared.require(game.ReplicatedStorage.Library:WaitForC
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modConfigurations = shared.require(game.ReplicatedStorage.Library.Configurations);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modKeyBindsHandler = shared.require(game.ReplicatedStorage.Library.KeyBindsHandler);
 local modItemsLibrary = shared.require(game.ReplicatedStorage.Library.ItemsLibrary);
 local modMissionLibrary = shared.require(game.ReplicatedStorage.Library.MissionLibrary);
@@ -434,7 +436,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 
 	local function getNpc(npcName)
 		if npcName == nil then return end;
-		for _, obj in pairs(workspace.Entity:GetChildren()) do
+		for _, obj in pairs(CollectionService:GetTagged("NpcEntity")) do
 			local ownerTag = obj:GetAttribute("Player");
 			if (ownerTag == nil or ownerTag == localPlayer.Name) and obj.Name == npcName then
 				return obj;
@@ -1821,7 +1823,9 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 
 			elseif missionData.Type == 2 then -- Available
 				taskTag.Text = missionLib.GuideText or "";
-				if missionLib.From and workspace.Entity:FindFirstChild(missionLib.From) then
+
+				local npcChar = modEntity.getEntityInstance(missionLib.From, "Npc");
+				if missionLib.From and npcChar then
 					local npcName = missionLib.From;
 					modHeadIcons.Set(npcName, "Mission");
 					headIconUpdated[npcName] = true;

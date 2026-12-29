@@ -4,7 +4,6 @@ local RunService = game:GetService("RunService");
 
 local modConfigurations = shared.require(game.ReplicatedStorage.Library.Configurations);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
-local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 local modWorldCoreClass = shared.require(game.ReplicatedStorage.Library.WorldCoreClass);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modCutscene = shared.require(game.ReplicatedStorage.Library.Cutscene);
@@ -176,10 +175,8 @@ function modWorldCoreClass:SpawnPlayerNpc(player: Player, npcName: string)
         npcClass = shared.modNpcs.spawn2{
             Name = npcName;
             Player = player;
+            VisibleToOnlyOwner = true;
         };
-        if npcClass then
-            modReplicationManager.ReplicateOut(player, npcClass.Character);
-        end
     end
     return npcClass;
 end

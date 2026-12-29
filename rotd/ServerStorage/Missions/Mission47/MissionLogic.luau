@@ -1,8 +1,8 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
-
-local MissionLogic = {};
+--
 local RunService = game:GetService("RunService");
 
+local MissionLogic = {};
 local MISSION_ID = 47;
 
 if RunService:IsServer() then
@@ -16,7 +16,11 @@ if RunService:IsServer() then
 
 		local instrumentType, notesChanged = ...;
 	
-		local carlosPrefab = workspace.Entity:FindFirstChild("Carlos");
+		local carlosNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+			if npcClass.Player then return end;
+			return npcClass.Name == "Carlos";
+		end);
+		local carlosPrefab = carlosNpcClass and carlosNpcClass.Character;
 		if carlosPrefab == nil or carlosPrefab.PrimaryPart == nil then return end;
 
 		local profile = shared.modProfile:Get(player);

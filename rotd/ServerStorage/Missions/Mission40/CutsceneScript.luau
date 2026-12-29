@@ -211,7 +211,7 @@ return function(CutsceneSequence)
 				victorNpcClass = modNpcs.spawn2{
 					Name = "Victor";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 			victorNpcClass.PlayAnimation("Sit");

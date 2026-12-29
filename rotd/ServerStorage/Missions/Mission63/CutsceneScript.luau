@@ -45,7 +45,7 @@ return function(CutsceneSequence)
 					Name = "Jason";
 					CFrame = CFrame.new(797.824646, 162.674362, -714.198425, 0.190735996, 0, 0.981641412, 0, 1, 0, -0.981641412, 0, 0.190735996);
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 					BindSetup = function(npcClass: NpcClass)
 						npcClass.Properties.Immortal = 0.5;
 						npcClass.Properties.CutsceneActive = true;

@@ -4,6 +4,7 @@ local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 local CollectionService = game:GetService("CollectionService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modHealthComponent = shared.require(game.ReplicatedStorage.Components.HealthComponent);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modTouchHandler = shared.require(game.ReplicatedStorage.Library.TouchHandler);
@@ -150,7 +151,7 @@ function projectilePackage.BindArcContact(projectile: ProjectileInstance, arcPoi
     local newRegion = script:WaitForChild("fireRegion"):Clone();
     newRegion.CFrame = CFrame.lookAlong(hitPoint, hitNormal) * CFrame.Angles(math.rad(90), 0, 0);
     newRegion.Size = Vector3.new();
-    newRegion.Parent = workspace.Entities;
+    newRegion.Parent = modEntity.DeadContainer;
 
     modAudio.Play("Fire", newRegion, true);
 

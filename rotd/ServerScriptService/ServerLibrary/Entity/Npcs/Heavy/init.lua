@@ -4,6 +4,8 @@ local npcPackage = {
     Name = "Heavy";
     HumanoidType = "Zombie";
     
+    LocalRender = true;
+    
 	Configurations = {
         AttackDamage = 5;
         AttackRange = 4;

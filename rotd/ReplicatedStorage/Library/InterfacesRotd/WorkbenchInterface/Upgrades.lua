@@ -25,7 +25,7 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 
 	local upgradeFrameTemplate = script:WaitForChild("UpgradeFrame");
 	local capacityFrameTemplate = script:WaitForChild("CapacityFrame");
-	local addModuleFrameTemplate = script:WaitForChild("AddModuleFrame");
+	local buttonFrameTemplate = script:WaitForChild("FrameButton");
 
 	local upgradeLevelListTemplate = script:WaitForChild("UpgradeLevelList");
 	local upgradeLevelButtonTemplate = script:WaitForChild("UpgradeLevelButton");
@@ -71,8 +71,6 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 		local detachButton = upgradeFrame:WaitForChild("DetachButton");
 		self.DetachButton = detachButton;
 		
-		
-		local tierOfItem, tierOfMod;
 		local function updateFrameDetails()
 			self.UpgradeFrame.LayoutOrder = modifierStorageItem.Index or 999;
 			
@@ -82,7 +80,6 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 			if equipmentStorageItem then
 				local upgradeLib = modWorkbenchLibrary.ItemUpgrades[equipmentStorageItem.ItemId];
 				tierOfItem = (upgradeLib and upgradeLib.Tier) or 1;
-				
 				tierOfMod = modifierStorageItem.Values.Tier or modLib.Tier;
 			end
 
@@ -388,18 +385,6 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 						
 						if itemLib.Tier then
 							levelSlot.ImageColor3 = tierColor;
-							
-							-- if tierOfItem and tierOfItem < tierOfMod then
-							-- 	local disabledImageLabel = levelSlot:WaitForChild("Disabled");
-							-- 	local tierDiff = (tierOfMod-tierOfItem);
-							-- 	local disablePoint = upgradeMaxLevel-tierDiff;
-								
-							-- 	if c > disablePoint then
-							-- 		disabledImageLabel.Visible = true;
-							-- 	else
-							-- 		disabledImageLabel.Visible = false;
-							-- 	end
-							-- end
 						end
 
 						levelSlot.Size = UDim2.new(0, newPointSize, 1, 0);
@@ -467,7 +452,8 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 		return self;
 	end
 
-	local equipmentModCapacity = 5;
+	local MAX_MOD_CAP = 5;
+	local MOD_SLOT_LVLS = {5, 10, 15, 20};
 	function WorkbenchClass.new(itemId, library, storageItem)
 		local listMenu = binds.List.create();
 		listMenu.Menu.Name = "upgradeMenu";
@@ -475,11 +461,12 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 		listMenu:SetEnableSearchBar(false);
 		
 		upgradesGuiTable = {};
-		local _itemValues = storageItem.Values;
+		local itemValues = storageItem.Values;
 		local itemLib = modItemLibrary:Find(itemId);
 
 		local equipmentSiid = storageItem.ID;
-		
+		local equipmentClass: EquipmentClass?;
+
 		if itemLib.Type == modItemLibrary.Types.Mod then
 			listMenu:SetListPadding(UDim2.new(1, 0, 1, 0));
 			
@@ -493,36 +480,31 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 			listMenu:Add(upgrader.UpgradeFrame);
 			
 		else
-			local equipmentClass = playerClass.WieldComp:GetEquipmentClass(equipmentSiid);
+			equipmentClass = playerClass.WieldComp:GetEquipmentClass(equipmentSiid);
 			
 			interface:ToggleWindow("WeaponStats", true, storageItem);
 			interface:UpdateWindow("WeaponStats", storageItem);
 			
 			local capacityFrame = capacityFrameTemplate:Clone();
 			local modsAttached = 0;
-			local titleTag = capacityFrame:WaitForChild("TitleTag");
+			local capTitleTag = capacityFrame:WaitForChild("TitleTag");
 			local bar = capacityFrame:WaitForChild("frameBar"):WaitForChild("Bar");
 			bar.BackgroundColor3 = modBranchConfigurations.BranchColor;
 			capacityFrame.Visible = true;
 			listMenu:Add(capacityFrame, 1);
 			
-			local function refreshCapcityLabel()
-				titleTag.Text = ("Mod Capacity: $a/$b"):gsub("$a", modsAttached):gsub("$b", equipmentModCapacity);
-				pcall(function()
-					bar:TweenSize(
-						UDim2.new(math.clamp((modsAttached or 0)/equipmentModCapacity, 0, 1), 0, 1, 0),
-						Enum.EasingDirection.InOut,
-						Enum.EasingStyle.Quad,
-						0.5,
-						true
-					)
-				end)
-			end
+			local addFrame = buttonFrameTemplate:Clone();
+			local moduleTypeTitle = addFrame:WaitForChild("TitleTag");
+			local addModuleButton = addFrame:WaitForChild("Button");
+			moduleTypeTitle.Text = "Add Mod";
+			addFrame.Visible = true;
+			listMenu:Add(addFrame, 9);
 			
 			local function refreshEquippedMods()
 				modsAttached = 0;
+				local modSlotLimit = 1;
 				
-				local equipmentClass = playerClass.WieldComp:GetEquipmentClass(equipmentSiid); 
+				equipmentClass = playerClass.WieldComp:GetEquipmentClass(equipmentSiid); 
 
 				local itemStorage = modData.GetItemStorage(equipmentSiid);
 				if itemStorage then
@@ -553,22 +535,68 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 						end
 					end
 				end;
-				refreshCapcityLabel();
+				
+				local capStr = `Mod Capacity: {modsAttached}/{MAX_MOD_CAP}`;
 
 				if equipmentClass then
 					equipmentClass.Configurations:Calculate();
+
+					if equipmentClass.Class == "Gun" then
+
+						local weaponLevel = itemValues.L or 0;
+						local lockedSlotOrder = 10;
+
+						capStr = `Weapon Level: {weaponLevel}    ({modsAttached}/{MAX_MOD_CAP})`;
+
+						for slotIndex = 2, MAX_MOD_CAP do
+							local requiredLevel = MOD_SLOT_LVLS[slotIndex - 1];
+
+							local slotName = `LockSlot{slotIndex}`;
+							local lockedFrame = listMenu.ContentList:FindFirstChild(slotName);
+
+							if weaponLevel >= requiredLevel or (slotIndex < modsAttached+1) then
+								modSlotLimit = slotIndex;
+
+								if lockedFrame then
+									lockedFrame.Visible = false;
+								end
+								continue 
+							end;
+								
+							if lockedFrame == nil then
+								lockedFrame = buttonFrameTemplate:Clone();
+							end
+							
+							lockedFrame.Name = slotName;
+							lockedFrame.Visible = true;
+							local lockedTitle = lockedFrame:WaitForChild("TitleTag");
+							local lockedButton = lockedFrame:WaitForChild("Button");
+
+							lockedFrame:WaitForChild("ImageLabel").Visible = false;
+
+							local UIShadow = lockedFrame:WaitForChild("UIShadow");
+							UIShadow.Color = Color3.fromRGB(200, 0, 0);
+
+							lockedTitle.Text = `Slot Locked <b>(Level {requiredLevel}+)</b>`;
+							lockedButton.Active = false;
+							lockedButton.AutoButtonColor = false;
+							lockedFrame.Visible = true;
+							listMenu:Add(lockedFrame, lockedSlotOrder);
+							
+							lockedSlotOrder = lockedSlotOrder + 1;
+								
+						end
+					end
 				end
 				interface:UpdateWindow("WeaponStats", storageItem);
 
+				capTitleTag.Text = capStr;
+				bar.Size = UDim2.new(math.clamp((modsAttached or 0)/MAX_MOD_CAP, 0, 1), 0, 1, 0);
+
+				addFrame.Visible = modsAttached < math.min(MAX_MOD_CAP, modSlotLimit);
 			end
 			refreshEquippedMods();
 			
-			local addFrame = addModuleFrameTemplate:Clone();
-			local moduleTypeTitle = addFrame:WaitForChild("TitleTag");
-			local addModuleButton = addFrame:WaitForChild("AddModuleButton");
-			moduleTypeTitle.Text = "Add Mod";
-			addFrame.Visible = true;
-			listMenu:Add(addFrame, 999);
 			
 			addModuleButton.MouseButton1Click:Connect(function()
 				interface:PlayButtonClick();
@@ -583,12 +611,7 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 					if type(success) ~= "number" then
 						modStorageInterface.UpdateStorages(success);
 						binds:PlayUpgradeSound();
-
-						local equipmentClass = playerClass.WieldComp:GetEquipmentClass(equipmentSiid); 
-						if equipmentClass then
-							equipmentClass.Configurations:Calculate();
-						end
-						interface:UpdateWindow("WeaponStats", storageItem);
+						refreshEquippedMods();
 						
 					else
 						if success == 1 then
@@ -609,6 +632,9 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 						elseif success == 6 then
 							modClientGuis.promptWarning("An elemental mod already exist!");
 							
+						elseif success == 7 then
+							modClientGuis.promptWarning("Weapon level is too low for another mod slot!");
+							
 						else
 							modClientGuis.promptWarning("Unknown error ("..tostring(success)..").");
 						end
@@ -625,7 +651,8 @@ function WorkbenchClass.init(interface: InterfaceInstance, workbenchWindow: Inte
 				end
 				binds.SetPage(modsListMenu.Menu);
 			end)
-			
+
+
 		end
 		
 		return listMenu;

@@ -4,6 +4,7 @@ local RunService = game:GetService("RunService");
 
 local localPlayer = game.Players.LocalPlayer;
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modConfigurations = shared.require(game.ReplicatedStorage.Library.Configurations);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
@@ -16,7 +17,7 @@ if RunService:IsServer() then
 
 end
 
-local DEADBODY_ID = 1;
+local DEADBODY_ID = 16170943;
 local GIFT_SPAWNCF = CFrame.new(689.499939, 69.1379852, -74.0011292, 1, 0, 0, 0, 1, 0, 0, 0, 1);
 
 local WorldCore = shared.require(game.ReplicatedStorage.Library.WorldCoreClassRotd).new(script);
@@ -43,10 +44,10 @@ function WorldCore.onRequire()
 
         shared.modEngineCore:ConnectOnPlayerRemoved(script, function(player: Player)
             if player.UserId == DEADBODY_ID then
-                DEADBODY_MODEL.Parent = workspace.Entity;
+                DEADBODY_MODEL.Parent = modEntity.GlobalContainer;
             end
         end)
-        DEADBODY_MODEL.Parent = workspace.Entity;
+        DEADBODY_MODEL.Parent = modEntity.GlobalContainer;
         modAudio.Play("Flies", DEADBODY_MODEL.PrimaryPart, true);
 
         -- Safehouse 1

@@ -33,7 +33,7 @@ return function(CutsceneSequence)
 			dianaNpcClass = modNpcs.spawn2{
 				Name = "Diana";
 				Player = player;
-				ReplicateOut = true;
+				VisibleToOnlyOwner = true;
 			};
 		end
 		local shopStandCFrame = CFrame.new(-130.710892, 10.5228786, 284.348938, 0, 0, -1, 0, 1, 0, 1, 0, 0);

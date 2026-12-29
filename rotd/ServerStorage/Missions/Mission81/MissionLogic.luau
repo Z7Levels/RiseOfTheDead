@@ -2,7 +2,6 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
 local RunService = game:GetService("RunService");
 
-local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 
 local MissionLogic = {};
 --==
@@ -80,7 +79,10 @@ if RunService:IsServer() then
 
 		local isDance = emoteLib and emoteLib.IsDance == true;
 		
-		local cooperPrefab = workspace.Entity:FindFirstChild("Cooper");
+		local cooperNpcClass: NpcClass? = modNpcs.matchNpc(function(npcClass: NpcClass)
+			return npcClass.Name == "Cooper";
+		end);
+		local cooperPrefab = cooperNpcClass and cooperNpcClass.Character;
 
 		modMission:Progress(player, MISSION_ID, function(mission)
 			if mission.ProgressionPoint == 5 or mission.ProgressionPoint == 6 then

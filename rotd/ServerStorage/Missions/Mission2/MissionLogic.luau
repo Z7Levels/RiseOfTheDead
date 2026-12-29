@@ -1,10 +1,13 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
-
-local MissionFunctions = {};
+--
 local RunService = game:GetService("RunService");
+
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modConfigurations = shared.require(game.ReplicatedStorage.Library:WaitForChild("Configurations"));
 local modGuiHighlight = shared.require(game.ReplicatedStorage.Library.UI.GuiHighlight);
+
+local MissionFunctions = {};
 
 if RunService:IsClient() then
 	local modWaypoint = shared.require(game.ReplicatedStorage.Library.Waypoint);
@@ -43,7 +46,8 @@ if RunService:IsClient() then
 
 		modGuiHighlight.Set("MainInterface");
 		if modBranchConfigurations.IsWorld("TheWarehouse") then
-			SetWaypoint(modWaypoint.NewWaypoint(rootPart, workspace:WaitForChild("Entity"):WaitForChild("Dr. Deniski"):WaitForChild("HumanoidRootPart") ));
+			local drDeniskiChar = modEntity.getEntityInstance("Dr. Deniski", "Npc");
+			SetWaypoint(modWaypoint.NewWaypoint(rootPart, drDeniskiChar));
 		else
 			SetWaypoint();
 		end;

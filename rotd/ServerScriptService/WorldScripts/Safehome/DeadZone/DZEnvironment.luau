@@ -322,6 +322,13 @@ local TERRAIN_CORNERS: { { dx: number, dz: number } } = {
     { dx = 1, dz = 1 },
 };
 
+local function isTerrainOverlappingSafehome(cx: number, cz: number, dx: number, dz: number): boolean
+    return DeadZone.isReservedChunk(cx, cz)
+        or DeadZone.isReservedChunk(cx + dx, cz)
+        or DeadZone.isReservedChunk(cx, cz + dz)
+        or DeadZone.isReservedChunk(cx + dx, cz + dz);
+end
+
 local function spawnTerrainOnChunk(baseplate: Part, cx: number, cz: number)
     if DeadZone.Chunks == nil then
         return;
@@ -344,7 +351,7 @@ local function spawnTerrainOnChunk(baseplate: Part, cx: number, cz: number)
 
     local validCorners: { { dx: number, dz: number, height: number } } = {};
     for _, corner in ipairs(TERRAIN_CORNERS) do
-        if DeadZone.isReservedChunk(cx + corner.dx, cz + corner.dz) then
+        if isTerrainOverlappingSafehome(cx, cz, corner.dx, corner.dz) then
             continue;
         end
 

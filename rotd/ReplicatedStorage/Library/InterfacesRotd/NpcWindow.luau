@@ -7,6 +7,7 @@ local localPlayer = game.Players.LocalPlayer;
 
 local modRemotesManager = shared.require(game.ReplicatedStorage.Library:WaitForChild("RemotesManager"));
 local modConfigurations = shared.require(game.ReplicatedStorage.Library:WaitForChild("Configurations"));
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modSyncTime = shared.require(game.ReplicatedStorage.Library.SyncTime);
 local modMissionLibrary = shared.require(game.ReplicatedStorage.Library.MissionLibrary);
 local modItemsLibrary = shared.require(game.ReplicatedStorage.Library.ItemsLibrary);
@@ -172,7 +173,7 @@ function interfacePackage.newInstance(interface: InterfaceInstance)
 						obj:Destroy();
 					end
 				end
-				local npcPrefab = workspace.Entity:FindFirstChild(activeNpcName);
+				local npcPrefab = modEntity.getEntityInstance(activeNpcName, "Npc");
 				if npcPrefab then
 					npcPrefab = npcPrefab:Clone();
 					local camera = Instance.new("Camera");

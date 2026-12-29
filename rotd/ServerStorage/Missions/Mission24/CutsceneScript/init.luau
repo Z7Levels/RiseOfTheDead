@@ -77,7 +77,7 @@ return function(CutsceneSequence)
 				Name = "Bandit Zombie";
 				CFrame = CFrame.new(138.553329, 12.2096834, 87.6066055, 0, 0, 1, 0, 1, 0, -1, 0, 0);
 				NetworkOwners = {player};
-				ReplicateOut = true;
+				VisibleToOnlyOwner = true;
 				BindSetup = function(npcClass: NpcClass)
 					local interactConfig = modInteractables.createInteractable("ButtonRotd");
 					interactConfig:SetAttribute("_Id", "MissingInAction_BanditZombie");

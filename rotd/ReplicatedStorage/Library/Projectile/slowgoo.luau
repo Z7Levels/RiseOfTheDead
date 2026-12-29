@@ -4,6 +4,7 @@ local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modStatusEffects = shared.require(game.ReplicatedStorage.Library.StatusEffects);
 local modTouchHandler = shared.require(game.ReplicatedStorage.Library.TouchHandler);
 
@@ -67,7 +68,7 @@ function projectilePackage.BindArcContact(projectile: ProjectileInstance, arcPoi
         local newEffect = explosionEffectPrefab:Clone();
         newEffect.CFrame = CFrame.new(rayPoint) * CFrame.Angles(0, math.random(-math.pi*1000, math.pi*1000)/1000, 0);
         local effectMesh = newEffect:WaitForChild("Mesh");
-        newEffect.Parent = workspace.Entities;
+        newEffect.Parent = modEntity.DeadContainer;
 
         local size = 40
         local speed = 0.5;
@@ -92,7 +93,7 @@ function projectilePackage.BindArcContact(projectile: ProjectileInstance, arcPoi
         }):Play();
 
         newGoop.Position = rayPoint;
-        newGoop.Parent = workspace.Entities;
+        newGoop.Parent = modEntity.DeadContainer;
 
         projectilePackage.TouchHandler:AddObject(newGoop);
 

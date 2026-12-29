@@ -1242,11 +1242,11 @@ function library.onRequire()
 		Name="Radioactive Splatter";
 		Desc="When activated, shots have a chance to apply <b>Radioactive</b> and spawn a <b>Radioactive Puddle</b>. Lower RPM increases the chance.";
 		ModDesc=[[
-		When activated, every shot has a chance to apply <b>Radioactive</b> to the enemy and spawn a <b>Radioactive Puddle</b> at their location. The chance is higher for weapons with lower <b>RPM</b>.
+		When activated, every shot has a chance to apply <b>Radioactive</b> to the enemy and spawn a <b>Radioactive Puddle</b> at their location. The chance is calculated by (60/rpm).
 
 		<b>Radioactive</b>
 			Duration: 3s
-			Deals damage over time and reduces healing by 45%.
+			Debuff reduces damage and healing by 45%.
 
 		<b>Radioactive Puddle</b>
 			Enemies touching the puddle are applied with <b>Radioactive</b>, puddles also do <b>PreModDamage</b> per second.

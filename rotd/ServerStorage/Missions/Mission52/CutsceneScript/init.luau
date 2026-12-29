@@ -180,7 +180,6 @@ return function(CutsceneSequence)
 					Name = "Nate";
 					CFrame = CFrame.new(35.2480125, 162.593155, -34.3742752, -1, 0, 0, 0, 1, 0, 0, 0, -1);
 					Player = player;
-					ReplicateOut = true;
 				};
 			end
 			
@@ -190,7 +189,6 @@ return function(CutsceneSequence)
 					Name = "Dallas";
 					CFrame = CFrame.new(38.07024, 176.987366, -44.433876, -1, 0, 0, 0, 1, 0, 0, 0, -1);
 					Player = player;
-					ReplicateOut = true;
 				};
 				--dallasNpcClass.Character:SetAttribute("LookAtClient", false);
 			end
@@ -210,7 +208,6 @@ return function(CutsceneSequence)
 					Name = "Zark";
 					CFrame = CFrame.new(38.07024, 176.987366, -44.433876, -1, 0, 0, 0, 1, 0, 0, 0, -1);
 					Player = player;
-					ReplicateOut = true;
 				};
 			end
 			
@@ -220,7 +217,6 @@ return function(CutsceneSequence)
 					Name = "Bandit";
 					CFrame = CFrame.new(38.07024, 176.987366, -44.433876, -1, 0, 0, 0, 1, 0, 0, 0, -1);
 					Player = player;
-					ReplicateOut = true;
 					PackageOverride = "Human";
 				};
 			end
@@ -880,7 +876,7 @@ return function(CutsceneSequence)
 					Name = "Nate";
 					CFrame = CFrame.new(1105.325, 99.074, -578.587);
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 			
@@ -897,7 +893,7 @@ return function(CutsceneSequence)
 				mollyNpcClass = modNpcs.spawn2{
 					Name = "Molly";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 			end
 			

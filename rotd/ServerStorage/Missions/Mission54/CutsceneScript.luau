@@ -73,7 +73,7 @@ return function(CutsceneSequence)
 				Properties = {
 					InSafehome = true;
 				};
-				ReplicateOut = true;
+				VisibleToOnlyOwner = true;
 				AddComponents = {
 					"SafehomeSurvivor";
 				};

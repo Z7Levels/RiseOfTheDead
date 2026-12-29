@@ -1,5 +1,7 @@
 local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 --==
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
+
 local treePackage = {
     LogicString = {
         FumesCloudTree = "HasEnemy & FumesCloud";
@@ -82,7 +84,7 @@ function treePackage.FumesCloud(npcClass: NpcClass)
 
         end
 
-        newFumeCloud.Parent = workspace.Entities;
+        newFumeCloud.Parent = modEntity.DeadContainer;
         npcClass.Garbage:Tag(newFumeCloud);
 
     elseif properties.CloudState == 1 then

@@ -182,7 +182,7 @@ return function(CutsceneSequence)
 								end)
 							end;
 							Player = player;
-							ReplicateOut = true;
+							VisibleToOnlyOwner = true;
 						};
 
 					end

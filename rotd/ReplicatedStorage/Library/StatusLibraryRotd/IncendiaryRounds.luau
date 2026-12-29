@@ -1,8 +1,13 @@
 local RunService = game:GetService("RunService");
 
 local DamageData = shared.require(game.ReplicatedStorage.Data.DamageData);
-local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
+
 local modStatusClass = shared.require(game.ReplicatedStorage.Library.StatusLibrary.StatusClass);
+
+if shared.IsMainThread then
+    modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
+end
+
 --==
 local statusPackage = {
     Id = "IncendiaryRounds";
@@ -15,6 +20,8 @@ local statusPackage = {
 
 
 function statusPackage.BindApply(statusClass: StatusClassInstance)
+    if RunService:IsClient() then return end;
+    
     local fireParticle = game.ReplicatedStorage.Particles.Fire2;
 
     local new: ParticleEmitter = fireParticle:Clone();
@@ -66,7 +73,7 @@ function statusPackage.BindTickUpdate(statusClass: StatusClassInstance, tickData
     };
     healthComp:TakeDamage(dmgData);
 
-    modAudio.Play(`BurnTick{math.random(1, 3)}`, targetPart).PlaybackSpeed = math.random(90,110)/100;
+    modAudio.play(`BurnTick{math.random(1, 3)}`, targetPart, {Pitch=math.random(90,110)/100;});
 end
 
 

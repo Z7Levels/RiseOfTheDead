@@ -167,16 +167,16 @@ function MissionLogic.Init(missionProfile: MissionsProfile, mission: Mission)
 		if RunService:IsServer() then
 			-- MARK: IsServer
 			if areaInfo.BarricadePileSpawnCFrame then
-				local new = METAL_BARRICADE_PREFAB:Clone();
-				new:PivotTo(areaInfo.BarricadePileSpawnCFrame);
-				new.Parent = workspace.Environment;
+				local newBarricade = METAL_BARRICADE_PREFAB:Clone();
+				newBarricade:PivotTo(areaInfo.BarricadePileSpawnCFrame);
+				newBarricade.Parent = workspace.Environment;
 
-				local config = new:WaitForChild("Interactable");
+				local config = newBarricade:WaitForChild("Interactable");
 				config:SetAttribute("AutoDespawnDuration", 300);
 
-				mission.Garbage:Tag(new);
+				mission.Garbage:Tag(newBarricade);
 
-				modReplicationManager.ReplicateOut({player}, new);
+				modReplicationManager.ReplicateOut({player}, newBarricade);
 			end
 
 

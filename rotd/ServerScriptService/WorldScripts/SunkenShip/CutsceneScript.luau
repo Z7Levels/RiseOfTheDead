@@ -6,7 +6,7 @@ local localPlayer = game.Players.LocalPlayer;
 local RunService = game:GetService("RunService");
 local SoundService = game:GetService("SoundService");
 
-
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modDestructibles = shared.require(game.ReplicatedStorage.Entity.Destructibles);
@@ -306,7 +306,12 @@ return function(CutsceneSequence)
 				end)
 
 			elseif coopMission.CheckPoint == 3 then
-				local engineerNpcClass: NpcClass = shared.modNpcs.getByModel(workspace.Entity["Mysterious Engineer"]) :: NpcClass;
+				local engineerNpcClass: NpcClass? = shared.modNpcs.matchNpc(function(npcClass: NpcClass)
+					if npcClass.Player then return end;
+					if npcClass.Name ~= "Mysterious Engineer" then return end;
+					return true;
+				end);
+				if engineerNpcClass == nil then return end;
 				local targetHandlerComp = engineerNpcClass:GetComponent("TargetHandler");
 
 				while coopMission.CheckPoint == 3 do

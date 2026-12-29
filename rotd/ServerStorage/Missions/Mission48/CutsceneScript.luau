@@ -3,6 +3,7 @@ local Debugger = require(game.ReplicatedStorage.Library.Debugger).new(script);
 local localPlayer = game.Players.LocalPlayer;
 local RunService = game:GetService("RunService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modBranchConfigurations = shared.require(game.ReplicatedStorage.Library.BranchConfigurations);
 local modReplicationManager = shared.require(game.ReplicatedStorage.Library.ReplicationManager);
 local modDestructibles = shared.require(game.ReplicatedStorage.Entity.Destructibles);
@@ -95,6 +96,7 @@ return function(CutsceneSequence)
 				Name = "Stranger";
 				CFrame = chosenSpawn;
 				Player = player;
+				VisibleToOnlyOwner = true;
 				BindSetup = function(npcClass: NpcClass)
 					npcClass.Properties.MissionId = MISSION_ID;
 					npcClass.Properties.Seed = (mission.SaveData.Seed or 1);
@@ -109,13 +111,12 @@ return function(CutsceneSequence)
 				
 			elseif mission.Type == 1 then -- OnActive
 				if mission.ProgressionPoint == 1 then
-					modReplicationManager.ReplicateOut(player, strangerNpcClass.Character);
-								
+
 				elseif mission.ProgressionPoint == 2 then
 					if strangerNpcClass then
 						strangerNpcClass.Properties.Immortal = 0;
-						modReplicationManager.ReplicateDefault(strangerNpcClass.Character, workspace.Entity);
-
+						modEntity.setDefaultVisible(strangerNpcClass.Character, true);
+						
 						strangerNpcClass:GetComponent("FollowPlayer")(nil, function()
 							local playerLocation = player:GetAttribute("Location");
 

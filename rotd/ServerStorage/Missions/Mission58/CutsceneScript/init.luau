@@ -263,7 +263,7 @@ return function(CutsceneSequence)
 				revasNpcClass = shared.modNpcs.spawn2{
 					Name = "Revas";
 					Player = player;
-					ReplicateOut = true;
+					VisibleToOnlyOwner = true;
 				};
 				revasNpcClass:TeleportHide();
 			end

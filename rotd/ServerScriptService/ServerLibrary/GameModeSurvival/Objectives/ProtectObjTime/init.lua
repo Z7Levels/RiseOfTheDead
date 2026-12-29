@@ -5,6 +5,7 @@ Objective.__index = Objective;
 
 local CollectionService = game:GetService("CollectionService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modDestructibles = shared.require(game.ReplicatedStorage.Entity.Destructibles);
 
@@ -62,7 +63,7 @@ function Objective:Begin()
 		newPrefab.Name = `Generator {nameTags[a]}`;
 		
 		newPrefab:SetAttribute("EntityHudHealth", true);
-		newPrefab.Parent = workspace.Entity;
+		newPrefab.Parent = modEntity.GlobalContainer;
 		
 		self.PrefabsSpawned = self.PrefabsSpawned +1;
 		table.insert(Objective.Prefabs, newPrefab);

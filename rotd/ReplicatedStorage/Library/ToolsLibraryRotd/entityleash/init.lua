@@ -4,6 +4,7 @@ local CollectionService = game:GetService("CollectionService");
 local RunService = game:GetService("RunService");
 local TweenService = game:GetService("TweenService");
 
+local modEntity = shared.require(game.ReplicatedStorage.Entity);
 local modEquipmentClass = shared.require(game.ReplicatedStorage.Library.EquipmentClass);
 local modAudio = shared.require(game.ReplicatedStorage.Library.Audio);
 local modStatusEffects = shared.require(game.ReplicatedStorage.Library.StatusEffects);
@@ -55,8 +56,7 @@ function toolPackage.ClientPrimaryFire(handler)
 	
 	local rayWhitelist = CollectionService:GetTagged("TargetableEntities") or {};
 	table.insert(rayWhitelist, workspace.Environment);
-	table.insert(rayWhitelist, workspace.Entity);
-	table.insert(rayWhitelist, workspace.Characters);
+	table.insert(rayWhitelist, modEntity.AllContainer);
 	
 	local shotData = {
 		Origin=mouseProperties.Focus.p;
@@ -244,7 +244,7 @@ function toolPackage.ActionEvent(toolHandler: ToolHandlerInstance, packet)
 			-- Ragdoll on target;
 			local hitPart = shotdata.Target;
 			
-			if hitPart:IsDescendantOf(workspace.Entity) then
+			if hitPart:IsDescendantOf(modEntity.AllContainer) then
 				return;
 			end
 			

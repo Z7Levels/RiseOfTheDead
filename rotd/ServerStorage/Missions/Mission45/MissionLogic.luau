@@ -69,9 +69,9 @@ if RunService:IsServer() then
 					end)
 
 				elseif mission.ProgressionPoint == 3 then
-					local new = luckyCoin:Clone();
-					new.Parent = workspace.Interactables;
-					modReplicationManager.ReplicateOut(player, new);
+					local newLuckyCoin = luckyCoin:Clone();
+					newLuckyCoin.Parent = workspace.Interactables;
+					modReplicationManager.ReplicateOut(player, newLuckyCoin);
 
 					if profile.Collectibles["mlc"] then
 						modMission:Progress(player, MISSION_ID, function(mission)
