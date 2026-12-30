@@ -34,7 +34,7 @@ function modItemsLibrary.onRequire()
     new(resourceBase, {Id="nekronparticulate"; Name="Nekron Particulate"; Icon="rbxassetid://11121659627"; Description="A tube of synthesized Nekron Particulate."; Sources={"Obtainable from <b>Coop: Sunken Ship</b>";};});
 
     new(resourceBase, {Id="coal"; Name="Coal"; Icon="rbxassetid://6117038530"; Description="A low grade fire fuel source."; Sources={"Obtained from <b>The Underground Cave</b>";} });
-    new(resourceBase, {Id="sulfur"; Name="Sulfur"; Icon="rbxassetid://12122140942"; Description="Used in crafting gun powder and explosives."; Sources={"Obtained from <b>The Harbor Caves</b>";} });
+    new(resourceBase, {Id="sulfur"; Name="Sulfur"; Icon="rbxassetid://12122140942"; Description="Used in crafting gunpowder and explosives."; Sources={"Obtained from <b>The Harbor Caves</b>";} });
     new(resourceBase, {Id="gunpowder"; Name="Gun Powder"; Icon="rbxassetid://12122129617"; Description="Used in crafting ammunition.";});
 
     new(resourceBase, {Id="nekronscales"; Name="Nekron Scales"; Icon="rbxassetid://14479314520"; Description="Dead and dried scales of Nekron."; Sources={"Obtainable from <b>Elder Vexeron's Tumours</b>"; "Obtainable from <b>Tendrils</b>"; "Mined from <b>Sector F</b>";};});
@@ -57,7 +57,7 @@ function modItemsLibrary.onRequire()
     new(componentsBase, {Id="motor"; Name="Electric Motor"; Icon="rbxassetid://3621925030"; Description="Useful for making things spin or generating electricity.";});
     new(componentsBase, {Id="circuitboards"; Name="Circuit Boards"; Icon="rbxassetid://4327228467"; Description="Useful for making electronic devices.";});
     new(componentsBase, {Id="lightbulb"; Name="Light Bulb"; Icon="rbxassetid://4578932663"; Description="Useful for lighting up the place.";});
-    new(componentsBase, {Id="radiator"; Name="Radiator"; Icon="rbxassetid://4697683304"; Description="Useful to removing thermal energy.";});
+    new(componentsBase, {Id="radiator"; Name="Radiator"; Icon="rbxassetid://4697683304"; Description="Useful for removing thermal energy.";});
     new(componentsBase, {Id="toxiccontainer"; Name="Toxic Waste Container"; Icon="rbxassetid://4819059189"; Description="Contains 1 kilogram of securely contained toxic waste.";});
     new(componentsBase, {Id="gears"; Name="Gears"; Icon="rbxassetid://10964927455"; Description="Useful for functional mechanisms.";});
     new(componentsBase, {Id="rope"; Name="Rope"; Icon="rbxassetid://13265271329"; Description="Useful for tying things together.";});
